@@ -1,0 +1,7 @@
+# Installed by `npm install` in tools/
+node_modules/
+# Zone pictures you add to site/maps/ may belong to other sites: keep them local unless you're allowed to share them
+site/maps/*.png
+site/maps/*.jpg
+site/maps/*.jpeg
+site/maps/*.webp

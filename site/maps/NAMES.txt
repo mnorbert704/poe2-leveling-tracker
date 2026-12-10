@@ -1,0 +1,75 @@
+Put each zone's pictures in this folder, named after the zone's id below.
+One picture:   a1-hunting-grounds.png
+Several:       a1-hunting-grounds-1.png, a1-hunting-grounds-2.png, ... (shown in that order)
+Formats: .png, .jpg or .webp. Any size; big screenshots are scaled down in the preview.
+
+Act 1
+  a1-the-riverbank                   The Riverbank
+  a1-clearfell                       Clearfell
+  a1-the-grelwood                    The Grelwood
+  a1-the-red-vale                    The Red Vale
+  a1-town-clearfell-encampment       Town: Clearfell Encampment
+  a1-the-grim-tangle                 The Grim Tangle
+  a1-cemetery-of-the-eternals        Cemetery of the Eternals
+  a1-mausoleum-of-the-praetor        Mausoleum of the Praetor
+  a1-tomb-of-the-consort             Tomb of the Consort
+  a1-hunting-grounds                 Hunting Grounds
+  a1-freythorn                       Freythorn
+  a1-ogham-farmlands                 Ogham Farmlands
+  a1-ogham-village                   Ogham Village
+  a1-the-manor-ramparts              The Manor Ramparts
+  a1-ogham-manor                     Ogham Manor
+Act 2
+  a2-vastiri-outskirts               Vastiri Outskirts
+  a2-mawdun-quarry                   Mawdun Quarry
+  a2-mawdun-mine                     Mawdun Mine
+  a2-traitor-s-passage               Traitor's Passage
+  a2-the-halani-gates                The Halani Gates
+  a2-mastodon-badlands               Mastodon Badlands
+  a2-the-bone-pits                   The Bone Pits
+  a2-keth                            Keth
+  a2-the-lost-city                   The Lost City
+  a2-buried-shrines                  Buried Shrines
+  a2-valley-of-the-titans            Valley of the Titans
+  a2-the-titan-grotto                The Titan Grotto
+  a2-deshar                          Deshar
+  a2-path-of-mourning                Path of Mourning
+  a2-the-spires-of-deshar            The Spires of Deshar
+  a2-trial-of-the-sekhemas           Trial of the Sekhemas
+  a2-the-dreadnought                 The Dreadnought
+Act 3
+  a3-sandswept-marsh                 Sandswept Marsh
+  a3-jungle-ruins                    Jungle Ruins
+  a3-the-venom-crypts                The Venom Crypts
+  a3-infested-barrens                Infested Barrens
+  a3-chimeral-wetlands               Chimeral Wetlands
+  a3-trial-of-chaos                  Trial of Chaos
+  a3-jiquani-s-machinarium           Jiquani's Machinarium
+  a3-jiquani-s-sanctum               Jiquani's Sanctum
+  a3-the-matlan-waterways            The Matlan Waterways
+  a3-the-azak-bog                    The Azak Bog
+  a3-the-drowned-city                The Drowned City
+  a3-the-molten-vault                The Molten Vault
+  a3-apex-of-filth                   Apex of Filth
+  a3-temple-of-kopec                 Temple of Kopec
+  a3-utzaal                          Utzaal
+  a3-aggorat                         Aggorat
+  a3-the-black-chambers              The Black Chambers
+Act 4
+  a4-whakapanu-island                Whakapanu Island
+  a4-singing-caverns                 Singing Caverns
+  a4-shrike-island                   Shrike Island
+  a4-abandoned-prison                Abandoned Prison
+  a4-solitary-confinement            Solitary Confinement
+  a4-isle-of-kin                     Isle of Kin
+  a4-volcanic-warrens                Volcanic Warrens
+  a4-eye-of-hinekora                 Eye of Hinekora
+  a4-halls-of-the-dead               Halls of the Dead
+  a4-trial-of-the-ancestors          Trial of the Ancestors
+  a4-kedge-bay                       Kedge Bay
+  a4-journey-s-end                   Journey's End
+  a4-plunder-s-point                 Plunder's Point
+  a4-arastas                         Arastas
+  a4-the-excavation                  The Excavation
+  a4-ngakanu                         Ngakanu
+  a4-heart-of-the-tribe              Heart of the Tribe

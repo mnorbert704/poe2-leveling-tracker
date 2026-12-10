@@ -9,6 +9,8 @@ permissions:
   contents: write
 jobs:
   windows:
+    # Releases come only from the public repo, which is where installed apps look for updates.
+    if: github.repository == 'mnorbert704/poe2-leveling-tracker'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4

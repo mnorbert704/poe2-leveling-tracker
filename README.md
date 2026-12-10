@@ -10,7 +10,7 @@ The game writes every zone change to `logs/Client.txt` in its install folder, as
 
 Test: `cd tools; npm install; node replay-log.mjs ..\site\index.html "<path to Client.txt>"` replays a real log through the page's own code. Add `--trace N` to follow run N. On the 0.5 log (11 runs, 643 route-zone entries) it gives 0 early marks and 0 wrong Now cards.
 Auto-track works only in a desktop app. In a browser the tracking controls are hidden, since a browser can only read the log once and can't follow it. The app copy opened in a browser shows just an *Install as app* button.
-- **Windows app (Electron):** [electron/](electron/). Install it from the latest GitHub Release (`PoE2-Leveling-Tracker-Setup-<version>.exe`); it updates itself from new releases (checks at start and every 4 hours, asks to restart when an update is downloaded, or installs it when you close the app). See [Windows app](#windows-app-electron) below.
+- **Windows app (Electron):** [electron/](electron/). Install it from the [latest release](https://github.com/mnorbert704/poe2-leveling-tracker/releases/latest) (`PoE2-Leveling-Tracker-Setup-<version>.exe`); it updates itself from new releases (checks at start and every 4 hours, asks to restart when an update is downloaded, or installs it when you close the app). See [Windows app](#windows-app-electron) below.
 - **Claude desktop app copy:** the private copy at https://claude.ai/artifact/PqquUTTNNxYoLqY3VgDNbo. Install it as an app from the Claude desktop app, then press *Auto-track zones* and allow full access.
 
 Both apps find Client.txt by themselves: first a path you typed in, then the install folders in the Windows registry (Steam and standalone uninstall entries, Grinding Gear Games' key, every Steam library; see [tools/find-poe2.ps1](tools/find-poe2.ps1)), then a scan of the usual folders. With several installs, the most recently written log wins. `node tools/check-findlog.mjs site/index.html` runs that finder on this PC.
@@ -28,7 +28,17 @@ In `electron/` (Node.js needed):
 - `npm run selftest` opens the app, presses *Auto-track zones* on your real log, then writes zone changes into a scratch log and checks the route follows. It uses its own saved data, so your progress is untouched.
 - `npm run dist` builds the installer into `electron/dist/` without publishing.
 
-**Releasing an update:** change `"version"` in [electron/package.json](electron/package.json), commit, then `git tag v<version>` and `git push --follow-tags`. The [Release app](.github/workflows/release.yml) workflow builds the installer on GitHub and publishes the release; installed apps pick it up on their next check. The installer is not code-signed, so Windows SmartScreen warns on first install (*More info → Run anyway*).
+**Repositories and branches:**
+- `mnorbert704/poe2-leveling-plan` (private, remote `origin`): day-to-day work on the `development` branch.
+- `mnorbert704/poe2-leveling-tracker` (public, remote `public`): only the released code, on `main`, plus the Releases the app updates from.
+
+**Releasing an update:** on `development`, change `"version"` in [electron/package.json](electron/package.json) and commit. Then:
+```
+git switch main; git merge --ff-only development; git tag v<version>
+git push origin main development; git push public main v<version>
+git switch development
+```
+The [Release app](.github/workflows/release.yml) workflow (it runs only in the public repo) builds the installer on GitHub and publishes the release; installed apps pick it up on their next check. The installer is not code-signed, so Windows SmartScreen warns on first install (*More info → Run anyway*).
 
 ## How to use
 1. Read [plan/00-navigation-rules.md](plan/00-navigation-rules.md) once. It works in every zone.

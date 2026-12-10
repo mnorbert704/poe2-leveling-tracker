@@ -962,7 +962,8 @@ if($s){$f=Join-Path $s 'steamapps\libraryfolders.vdf';if(Test-Path $f){foreach($
 /* -EncodedCommand takes base64 of UTF-16LE, which sidesteps all cmd.exe quoting. */
 const enc16=s=>{let b="";for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);b+=String.fromCharCode(c&255,c>>8)}return btoa(b)};
 const fromRegistry=async()=>{if((await DESK.os.platform())!=="win32")return [];
- const r=await DESK.childProcess.exec(`powershell.exe -NoProfile -NonInteractive -EncodedCommand ${enc16(REGSCRIPT)}`,{timeout:20000});
+ /* The Electron app runs its own copy (tools/find-poe2.ps1) and doesn't let the page run commands. */
+ const r=DESK.registry?{stdout:await DESK.registry()}:await DESK.childProcess.exec(`powershell.exe -NoProfile -NonInteractive -EncodedCommand ${enc16(REGSCRIPT)}`,{timeout:20000});
  const seen=new Set(),out=[];
  for(const ln of r.stdout.split(/\r?\n/)){const i=ln.indexOf("|");if(i<0)continue;const dir=ln.slice(i+1).trim().replace(/[\\/]+$/,"");
   if(dir&&!seen.has(dir.toLowerCase())){seen.add(dir.toLowerCase());out.push({src:ln.slice(0,i),path:dir+"\\logs\\Client.txt"})}}
@@ -975,7 +976,7 @@ const findLog=async()=>{
  let reg=[];try{reg=await fromRegistry()}catch(e){if(/^EPERM/.test(e.message))throw e}
  return (await newest(reg))||(await newest(CANDIDATES().map(p=>({src:"folder scan",path:p}))))};
 const tailDesk=async path=>{const win=(await DESK.os.platform())==="win32";
- proc=win?DESK.childProcess.spawn("powershell.exe",["-NoProfile","-NonInteractive","-Command",`Get-Content -LiteralPath '${path.replace(/'/g,"''")}' -Tail 300 -Wait -Encoding UTF8`])
+ proc=DESK.tail?DESK.tail(path):win?DESK.childProcess.spawn("powershell.exe",["-NoProfile","-NonInteractive","-Command",`Get-Content -LiteralPath '${path.replace(/'/g,"''")}' -Tail 300 -Wait -Encoding UTF8`])
   :DESK.childProcess.spawn("tail",["-n","300","-F",path]);
  let warm=true,first="";
  proc.stdout.on("data",ch=>{if(warm){first+=ch;return}feed(ch,false)});
@@ -1001,7 +1002,9 @@ const drawIcon=()=>{const c=document.createElement("canvas");c.width=c.height=25
  g.fillStyle="#1a1612";g.beginPath();g.roundRect(0,0,256,256,48);g.fill();
  g.strokeStyle="#6dbfb5";g.lineWidth=18;g.lineCap="round";g.lineJoin="round";g.beginPath();g.moveTo(44,200);g.lineTo(100,150);g.lineTo(140,170);g.lineTo(208,64);g.stroke();
  g.fillStyle="#dd6b71";g.beginPath();g.arc(208,64,24,0,7);g.fill();g.fillStyle="#ece3d1";g.beginPath();g.arc(44,200,16,0,7);g.fill();return c.toDataURL("image/png")};
-const initDesk=async()=>{try{if(!window.claude||!claude.use)return;DESK=await claude.use("desktop");if(!DESK)return;
+/* DESK: the Electron app's bridge (electron/preload.js), or the Claude desktop app's API. */
+const initDesk=async()=>{try{DESK=window.poe2desk||null;
+ if(!DESK){if(!window.claude||!claude.use)return;DESK=await claude.use("desktop");if(!DESK)return}
  if(DESK.fs){trkapp.hidden=true;$("trk").hidden=false;fit();
   try{DESK.app.dock.setIcon(drawIcon()).catch(()=>{})}catch(e){}
   status("Off. Press Auto-track zones to follow the game log.");
@@ -1012,7 +1015,7 @@ const initDesk=async()=>{try{if(!window.claude||!claude.use)return;DESK=await cl
  appState=await DESK.install.state();
  if(appState==="available"||(appState==="installed"&&DESK.install.open)){trkbtn.hidden=true;trkapp.hidden=false;trkapp.textContent=appState==="installed"?"Open app":"Install as app";
   status("Auto-track works in the desktop app, which follows the game log live.");$("trk").hidden=false;fit()}}catch(e){}};
-if(window.claude)initDesk();else addEventListener("load",initDesk);
+if(window.claude||window.poe2desk)initDesk();else addEventListener("load",initDesk);
 /*/app*/
 
 views();render();

@@ -5,3 +5,6 @@ site/maps/*.png
 site/maps/*.jpg
 site/maps/*.jpeg
 site/maps/*.webp
+# Electron app: generated page copy and built installers
+electron/app/
+electron/dist/

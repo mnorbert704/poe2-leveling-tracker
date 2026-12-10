@@ -13,8 +13,8 @@ jobs:
     if: github.repository == 'mnorbert704/poe2-leveling-tracker'
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -26,7 +26,22 @@ jobs:
           [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME doesn't match electron/package.json version $v"; exit 1; }
       - run: npm ci
         working-directory: electron
+      # One draft release first: electron-builder uploads its files in parallel, and each upload
+      # would otherwise create its own release when none exists yet.
+      - name: Create the draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --draft --title "PoE2 Leveling Tracker $GITHUB_REF_NAME" --notes "Download PoE2-Leveling-Tracker-Setup-${GITHUB_REF_NAME#v}.exe and run it. Installed apps update themselves."
       - run: npm run release
         working-directory: electron
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          n=$(gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets | length')
+          [ "$n" -ge 3 ] || { echo "Expected installer, blockmap and latest.yml; found $n files"; exit 1; }
+          gh release edit "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --draft=false --latest

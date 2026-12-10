@@ -9,17 +9,14 @@ Open [site/index.html](site/index.html) in any browser, or use the online page: 
 The game writes every zone change to `logs/Client.txt` in its install folder, as `[SCENE] Set Source [Zone name]`. The zone you are in becomes the Now card. Entering a zone later in the route completes the earlier steps you have been in. Steps you never entered stay open in the guide's order, so the Next cards always show the guide's earliest open step and playing in a different order never skips a zone. The guide's order is the intended route; it is not changed to match how you play. Towns, side zones and going back into a finished zone change nothing.
 
 Test: `cd tools; npm install; node replay-log.mjs ..\site\index.html "<path to Client.txt>"` replays a real log through the page's own code. Add `--trace N` to follow run N. On the 0.5 log (11 runs, 643 route-zone entries) it gives 0 early marks and 0 wrong Now cards.
-Auto-track works only in a desktop app. In a browser the tracking controls are hidden, since a browser can only read the log once and can't follow it. The app copy opened in a browser shows just an *Install as app* button.
+Auto-track works only in the Windows app. In a browser the tracking controls are hidden, since a browser can only read the log once and can't follow it.
 - **Windows app (Electron):** [electron/](electron/). Install it from the [latest release](https://github.com/mnorbert704/poe2-leveling-tracker/releases/latest) (`PoE2-Leveling-Tracker-Setup-<version>.exe`); it updates itself from new releases (checks at start and every 4 hours, asks to restart when an update is downloaded, or installs it when you close the app). See [Windows app](#windows-app-electron) below.
-- **Claude desktop app copy:** the private copy at https://claude.ai/artifact/PqquUTTNNxYoLqY3VgDNbo. Install it as an app from the Claude desktop app, then press *Auto-track zones* and allow full access.
 
-Both apps find Client.txt by themselves: first a path you typed in, then the install folders in the Windows registry (Steam and standalone uninstall entries, Grinding Gear Games' key, every Steam library; see [tools/find-poe2.ps1](tools/find-poe2.ps1)), then a scan of the usual folders. With several installs, the most recently written log wins. `node tools/check-findlog.mjs site/index.html` runs that finder on this PC.
+The app finds Client.txt by itself: first a path you typed in, then the install folders in the Windows registry (Steam and standalone uninstall entries, Grinding Gear Games' key, every Steam library; see [tools/find-poe2.ps1](tools/find-poe2.ps1)), then a scan of the usual folders. With several installs, the most recently written log wins. `node tools/check-findlog.mjs site/index.html` runs that finder on this PC.
 
-`site/index.html` is the full source; the tools test it. Three builds come from it (run the `.ps1` builds with `powershell -ExecutionPolicy Bypass -File <script>`):
+`site/index.html` is the full source; the tools test it. Two builds come from it:
 - **Windows app:** `electron/app/index.html`, copied by `electron/prepare.mjs` before every start or build.
-- **Public page:** `site/public/index.html`, built by [site/build-public.ps1](site/build-public.ps1). It drops everything marked app-only (`/*app*/ … /*/app*/` in CSS and JS, `<!--app--> … <!--/app-->` in HTML), since a browser never runs auto-track. Mark any new app-only code the same way; the build stops if tracking code is left over.
-- **App copy:** `site/app/index.html`, built by [site/build-app.ps1](site/build-app.ps1). Public artifacts can't ask for full access, so it is a separate private artifact.
-
+- **Public page:** `site/public/index.html`, built by [site/build-public.ps1](site/build-public.ps1) (run it with `powershell -ExecutionPolicy Bypass -File site\build-public.ps1`). It drops everything marked app-only (`/*app*/ … /*/app*/` in CSS and JS, `<!--app--> … <!--/app-->` in HTML), since a browser never runs auto-track. Mark any new app-only code the same way; the build stops if tracking code is left over.
 ## Windows app (Electron)
 A window around the route page plus a narrow bridge ([electron/preload.js](electron/preload.js)): the page can only check whether a file exists, run the registry finder ([tools/find-poe2.ps1](tools/find-poe2.ps1)) and follow a log file. Links open in your normal browser. Window size and position are remembered; progress is saved in the app.
 
@@ -34,7 +31,7 @@ In `electron/` (Node.js needed):
 
 **Releasing an update:** on `development`, change `"version"` in [electron/package.json](electron/package.json) and commit. Then:
 ```
-git switch main; git merge --ff-only development; git tag v<version>
+git switch main; git merge development; git tag v<version>
 git push origin main development; git push public main v<version>
 git switch development
 ```

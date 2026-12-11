@@ -34,6 +34,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.08
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6b604f;margin-right:6px}
 .dot.live{background:#6dbfb5;box-shadow:0 0 0 3px rgba(109,191,181,.25)}
 /*/app*/
+/* Website only: the link to the Windows app (in the same place the app shows its tracking row) */
+.getapp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0 0;font-size:15px;color:#b9ad96}
+.getapp .btn{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;font-size:14px;text-decoration:none;border-color:#6dbfb5;color:#9fe0d6}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
 .seg{display:flex;border:1px solid #4a4035;border-radius:6px;overflow:hidden}
 .seg button{border:0;border-radius:0}
@@ -235,6 +238,8 @@ footer ul{columns:2 260px;padding-left:1.1em;margin:8px 0 0}
    <span id="trks" role="status"><span class="dot"></span>Off. Moves the route on by itself when you change zone in the game.</span>
    <span id="trkpath" hidden><input id="trkin" type="text" spellcheck="false" placeholder="Full path to Path of Exile 2\logs\Client.txt" aria-label="Path to Client.txt"> <button class="btn" type="button" id="trkuse">Use this file</button></span>
   </div><!--/app-->
+  <!--web--><!-- Website only: points to the Windows app. electron/prepare.mjs leaves it out of the app. -->
+  <p class="getapp"><a class="btn" href="https://github.com/mnorbert704/poe2-leveling-tracker" target="_blank" rel="noopener" title="Download the free Windows app (opens GitHub in a new tab)">Auto-track zones ↗</a><span>Get the free Windows app: it reads the game's log and moves the route on by itself every time you change zone.</span></p><!--/web-->
   <div class="bar"><i id="barfill" style="width:0"></i></div>
   <div class="barl"><span><span id="barl"></span> · <span id="barr"></span></span><span class="legend"><span class="c-pl">■ Places</span><span class="c-it">■ Quest items</span><span class="c-en">■ Enemies</span><span class="g-skl">■ Skill gems</span><span class="g-sup">■ Support gems</span></span></div>
  </div>

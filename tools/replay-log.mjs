@@ -24,7 +24,10 @@ const T = dom.window.__t;
 if (!T) { console.log("Page script failed:", errors); process.exit(1); }
 const nowCard = () => T.order()[0];
 const norm = n => n.toLowerCase().trim().replace(/^the /, "");
-const routeIdx = new Map(T.all.map((s, k) => [norm(s.z.n), k]));
+// Zone name → its steps (the Cemetery has two: the dungeons, then Lachlann).
+const routeIdx = new Map();
+T.all.forEach((s, k) => { const n = norm(s.z.n); routeIdx.set(n, [...(routeIdx.get(n) || []), k]); });
+const LACH = "a1-cemetery-of-the-eternals-lachlann";
 
 const scenes = [];
 for (const ln of fs.readFileSync(logPath, "utf8").split(/\r?\n/)) {
@@ -44,9 +47,11 @@ runs.forEach((run, ri) => {
   T.reset();
   const firstVisit = new Map();
   const early = [], mismatch = [];
+  let tombSeen = false;
   let marks = 0;
   for (const s of run.ev) {
     const key = norm(s.z);
+    if (key === "tomb of the consort") tombSeen = true;
     if (!firstVisit.has(key)) firstVisit.set(key, s.t);
     const before = new Set(Object.keys(T.S()).filter(k => T.S()[k] === true));
     T.feed(`${s.t} 1 2 [INFO Client 1] [SCENE] Set Source [${s.z}]\n`);
@@ -60,15 +65,17 @@ runs.forEach((run, ri) => {
     }
     if (routeIdx.has(key)) {
       totalEntries++;
-      const st = T.all[routeIdx.get(key)], n = nowCard();
-      // The Now card should be the zone you're in, unless that step is already done.
-      if (!T.S()[st.id] && n && n.id !== st.id) mismatch.push(`${s.t} in ${s.z}, Now card: ${n.z.n}`);
+      const steps = routeIdx.get(key).map(k => T.all[k]), open = steps.filter(x => !T.S()[x.id]), n = nowCard();
+      // The Now card should be one of this zone's open steps, unless they are all done.
+      if (open.length && n && !open.some(x => x.id === n.id)) mismatch.push(`${s.t} in ${s.z}, Now card: ${n.z.n}`);
+      // The Cemetery's Lachlann card only comes after you've been in the Tomb (the second dungeon).
+      if (n && n.id === LACH && !tombSeen) mismatch.push(`${s.t} Lachlann card before the Tomb`);
       if (ri + 1 === traceRun) console.log(`    ${s.t.slice(5)} ${s.z.padEnd(26)} Now: ${n ? n.z.n : "-"} | Next: ${T.order().slice(1, 3).map(x => x.z.n).join(", ")}${added.length ? `  ✓ ${added.length} done` : ""}`);
     }
   }
   totalEarly += early.length; totalMismatch += mismatch.length;
   if (run.ev.length < 10) return;
-  const lastRoute = [...firstVisit.keys()].filter(k => routeIdx.has(k)).map(k => routeIdx.get(k));
+  const lastRoute = [...firstVisit.keys()].filter(k => routeIdx.has(k)).map(k => routeIdx.get(k)[0]);
   const reach = Math.max(...lastRoute);
   const open = T.all.filter((s, k) => k < reach && !T.S()[s.id]).map(s => s.z.n);
   console.log(`=== Run ${ri + 1}: ${run.ev[0].t.slice(0, 10)} → ${run.ev.at(-1).t.slice(0, 10)} · ${run.ev.length} zone changes`);

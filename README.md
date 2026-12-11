@@ -6,6 +6,13 @@ A fast, class-agnostic route through the **Path of Exile 2** campaign. It shows 
 
 ![The tracker following the game: the current zone's card, with the auto-track status above it](docs/screenshots/app.png)
 
+### Fast install
+Open **Command Prompt** (press Win+R, type `cmd`, press Enter), paste this line and press Enter. It downloads the latest version of the app and installs it:
+```
+powershell -NoProfile -Command "$ProgressPreference='SilentlyContinue'; $a=(irm https://api.github.com/repos/mnorbert704/poe2-leveling-tracker/releases/latest).assets | ? name -like '*Setup*.exe' | select -First 1; $f=Join-Path $env:TEMP $a.name; iwr $a.browser_download_url -OutFile $f -UseBasicParsing; Start-Process $f -Wait; Remove-Item $f"
+```
+The download is about 120 MB, so give it a minute. Paste it into Command Prompt, not PowerShell. Prefer to click? Use the [manual install](#install) below.
+
 ## What it does
 
 **A route card for every zone (Acts 1–4)**

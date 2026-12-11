@@ -1,65 +1,64 @@
-# PoE2 leveling plan (general, any class)
+# PoE2 Leveling Tracker
 
-A campaign route for Path of Exile 2 that uses **landmarks and layout patterns** to find each zone's objective fast, plus a checklist so you never miss a permanent reward.
+A fast, class-agnostic route through the **Path of Exile 2** campaign. It shows one zone at a time: what to do there, the landmark that leads you to it, and every reward worth picking up. The Windows app goes further: it **reads your game as you play and moves the route on by itself** every time you change zone.
 
-## Browser version
-Open [site/index.html](site/index.html) in any browser, or use the online page: https://claude.ai/artifact/4csyr9A1T1nSBJdQsTT8n9
+**[See it online](https://claude.ai/artifact/4csyr9A1T1nSBJdQsTT8n9)** · **[Download the Windows app](https://github.com/mnorbert704/poe2-leveling-tracker/releases/latest)**
 
-### Auto-track (the route moves on when you change zone)
-The game writes every zone change to `logs/Client.txt` in its install folder, as `[SCENE] Set Source [Zone name]`. The zone you are in becomes the Now card. Entering a zone later in the route completes the earlier steps you have been in. Steps you never entered stay open in the guide's order, so the Next cards always show the guide's earliest open step and playing in a different order never skips a zone. The guide's order is the intended route; it is not changed to match how you play. Towns, side zones and going back into a finished zone change nothing.
+![The tracker following the game: the current zone's card, with the auto-track status above it](docs/screenshots/app.png)
 
-Test: `cd tools; npm install; node replay-log.mjs ..\site\index.html "<path to Client.txt>"` replays a real log through the page's own code. Add `--trace N` to follow run N. On the 0.5 log (11 runs, 643 route-zone entries) it gives 0 early marks and 0 wrong Now cards.
-Auto-track works only in the Windows app. In a browser the tracking controls are hidden, since a browser can only read the log once and can't follow it.
-- **Windows app (Electron):** [electron/](electron/). Install it from the [latest release](https://github.com/mnorbert704/poe2-leveling-tracker/releases/latest) (`PoE2-Leveling-Tracker-Setup-<version>.exe`); it updates itself from new releases (checks at start and every 4 hours, asks to restart when an update is downloaded, or installs it when you close the app). See [Windows app](#windows-app-electron) below.
+## What it does
 
-The app finds Client.txt by itself: first a path you typed in, then the install folders in the Windows registry (Steam and standalone uninstall entries, Grinding Gear Games' key, every Steam library; see [tools/find-poe2.ps1](tools/find-poe2.ps1)), then a scan of the usual folders. With several installs, the most recently written log wins. `node tools/check-findlog.mjs site/index.html` runs that finder on this PC.
+**A route card for every zone (Acts 1–4)**
+- **Objective:** what to do in the zone, as short bullet points.
+- **Find it:** the landmark or layout pattern that leads to the exit or boss, such as "the locust trail leads to Freythorn".
+- **Speed tip:** how to save time, and what to skip.
+- **Rewards:** the permanent bonuses (passive points, resistances, Spirit, life), skill and support gems, and the league mechanic reward in that zone.
+- **Map & pictures:** a link to that zone's layout map and landmark screenshots.
+- **Colour coding:** places, quest items, enemies, skill gems and support gems each have their own colour, so you can scan a card in a second.
 
-`site/index.html` is the full source; the tools test it. Two builds come from it:
-- **Windows app:** `electron/app/index.html`, copied by `electron/prepare.mjs` before every start or build.
-- **Public page:** `site/public/index.html`, built by [site/build-public.ps1](site/build-public.ps1) (run it with `powershell -ExecutionPolicy Bypass -File site\build-public.ps1`). It drops everything marked app-only (`/*app*/ … /*/app*/` in CSS and JS, `<!--app--> … <!--/app-->` in HTML), since a browser never runs auto-track. Mark any new app-only code the same way; the build stops if tracking code is left over.
-## Windows app (Electron)
-A window around the route page plus a narrow bridge ([electron/preload.js](electron/preload.js)): the page can only check whether a file exists, run the registry finder ([tools/find-poe2.ps1](tools/find-poe2.ps1)) and follow a log file. Links open in your normal browser. Window size and position are remembered; progress is saved in the app.
+**Built to glance at mid-fight**
+- One big card that fits your screen without scrolling, or 2–3 cards side by side.
+- **Detailed** or **Compact** text: switch between full sentences and the shortest possible version.
+- Hide the league rewards or the speed tips if you don't want them.
+- Click a card to complete it. **Undo** brings back the last step, and **Clear all** has a 5-second undo.
+- Your progress is saved automatically.
 
-In `electron/` (Node.js needed):
-- `npm install`, then `npm start` runs it from source.
-- `npm run selftest` opens the app, presses *Auto-track zones* on your real log, then writes zone changes into a scratch log and checks the route follows. It uses its own saved data, so your progress is untouched.
-- `npm run dist` builds the installer into `electron/dist/` without publishing.
+**Reference below the cards**
+- A chart of area levels along the whole route, with your current step marked.
+- Level targets for each act boss.
+- Speedrun rules and navigation rules that work in any zone.
+- A permanent-reward checklist that ticks itself off as you go, and reward tables for every act.
 
-**Repositories and branches:**
-- `mnorbert704/poe2-leveling-plan` (private, remote `origin`): day-to-day work on the `development` branch.
-- `mnorbert704/poe2-leveling-tracker` (public, remote `public`): only the released code, on `main`, plus the Releases the app updates from.
+![Compact mode with two cards: the current zone and the next one](docs/screenshots/compact.png)
 
-**Releasing an update:** on `development`, change `"version"` in [electron/package.json](electron/package.json) and commit. Then:
-```
-git switch main; git merge development; git tag v<version>
-git push origin main development; git push public main v<version>
-git switch development
-```
-The [Release app](.github/workflows/release.yml) workflow (it runs only in the public repo) builds the installer on GitHub and publishes the release; installed apps pick it up on their next check. The installer is not code-signed, so Windows SmartScreen warns on first install (*More info → Run anyway*).
+![The area level chart, navigation rules and level targets](docs/screenshots/reference.png)
 
-## How to use
-1. Read [plan/00-navigation-rules.md](plan/00-navigation-rules.md) once. It works in every zone.
-2. Skim [plan/01-leveling-rules.md](plan/01-leveling-rules.md) for XP, gear and level targets.
-3. While playing, keep [checklists/quick-reference.md](checklists/quick-reference.md) open, or the act file for detail.
-4. Tick off [checklists/permanent-rewards.md](checklists/permanent-rewards.md) as you go.
+## The Windows app: auto-tracking
 
-## Folder layout
-```
-poe2-leveling-plan/
-├── README.md                  ← you are here
-├── docs/plan.md               ← project plan, phases, status
-├── research/
-│   ├── findings.md            ← what we learned, 1.0 changes
-│   └── sources.md             ← links
-├── plan/
-│   ├── 00-navigation-rules.md
-│   ├── 01-leveling-rules.md
-│   └── acts/act-1.md … act-4.md, act-5-6.md (placeholder)
-└── checklists/
-    ├── permanent-rewards.md
-    └── quick-reference.md
-```
+The app has everything the website has, plus **auto-track**:
+- **Follows the game live.** The game writes every zone change to its log file. The app reads it and makes the zone you just entered your current card.
+- **Ticks off what you've finished.** Entering a later zone completes the steps you already went through.
+- **Never skips anything.** Zones you haven't visited stay open in the guide's order, so playing in a different order can't make you miss a reward.
+- **Ignores detours.** Towns, side areas and going back to a finished zone don't move the route.
+- **Finds the game by itself.** Steam and standalone installs are both detected; if yours isn't, paste the path to the game's `logs\Client.txt` once.
+- **Updates itself.** New versions download in the background, and the app asks you to restart when one is ready.
+- **Private.** It only reads the game's log on your own computer. Nothing is sent anywhere.
 
-## Status
-- Acts 1–4: written from 0.5.5 data. **Check the landmarks on your first run.**
-- Acts 5–6: PoE2 1.0 launches **11 Dec 2026**. Fill these in after launch. See [docs/plan.md](docs/plan.md).
+### Install
+1. Download `PoE2-Leveling-Tracker-Setup-<version>.exe` from the **[latest release](https://github.com/mnorbert704/poe2-leveling-tracker/releases/latest)**.
+2. Run it. It installs for your Windows user only and needs no admin rights.
+3. Windows may show a SmartScreen warning because the installer isn't code-signed. Click **More info → Run anyway**.
+4. Open **PoE2 Leveling Tracker** and press **Auto-track zones**.
+
+Windows only. Auto-track only works in the app: a website isn't allowed to keep reading a file on your computer.
+
+## Coverage
+- **Acts 1–4:** complete, from Early Access 0.5.5. Layouts are random but follow patterns, so the landmarks are strong hints, not guarantees.
+- **Acts 5–6:** coming. They arrive with version 1.0 (11 December 2026).
+
+Prefer plain text? The same route is in [plan/](plan/) (one file per act) and [checklists/](checklists/).
+
+## Credits
+Route and speed tips from the [domistae 0.5.5 leveling guide](https://domistae.github.io/poe2-leveling/poe2_leveling_guide.html). Landmarks, layout maps and screenshots from the [Odealo act walkthroughs](https://odealo.com/articles/path-of-exile-2-campaign-guide-act-1-walkthrough). Act 1 speed tips and reward tables from the [Mobalytics campaign layout guides](https://mobalytics.gg/poe-2/guides/campaign-layout-act-1). Area levels read from the game's own log.
+
+This is a fan project and is not affiliated with or endorsed by Grinding Gear Games.

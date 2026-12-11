@@ -3,7 +3,7 @@
 import { JSDOM } from "jsdom";
 import fs from "node:fs";
 
-let html = fs.readFileSync(process.argv[2], "utf8");
+let html = fs.readFileSync(process.argv[2], "utf8").replace(/\r\n/g, "\n");
 html = html.replace("views();render();\n}", "views();render();window.__t={all};\n}");
 const dom = new JSDOM(html, { runScripts: "dangerously", url: "https://localhost/",
   beforeParse(w) { w.ResizeObserver = class { observe() {} }; w.matchMedia = () => ({ matches: false, addEventListener() {} }); } });

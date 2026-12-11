@@ -25,6 +25,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.08
 .top h1{font-size:clamp(22px,2.4vw,28px)}
 .where{margin:6px 0 0;color:#cfc4ae;font-size:18px}
 .where b{color:#fff}
+/* Website only: the link to the Windows app (in the same place the app shows its tracking row) */
+.getapp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0 0;font-size:15px;color:#b9ad96}
+.getapp .btn{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;font-size:14px;text-decoration:none;border-color:#6dbfb5;color:#9fe0d6}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
 .seg{display:flex;border:1px solid #4a4035;border-radius:6px;overflow:hidden}
 .seg button{border:0;border-radius:0}
@@ -218,6 +221,8 @@ footer ul{columns:2 260px;padding-left:1.1em;margin:8px 0 0}
     </div>
    </div>
   </div>
+  <!--web--><!-- Website only: points to the Windows app. electron/prepare.mjs leaves it out of the app. -->
+  <p class="getapp"><a class="btn" href="https://github.com/mnorbert704/poe2-leveling-tracker" target="_blank" rel="noopener" title="Download the free Windows app (opens GitHub in a new tab)">Auto-track zones ↗</a><span>Get the free Windows app: it reads the game's log and moves the route on by itself every time you change zone.</span></p><!--/web-->
   <div class="bar"><i id="barfill" style="width:0"></i></div>
   <div class="barl"><span><span id="barl"></span> · <span id="barr"></span></span><span class="legend"><span class="c-pl">■ Places</span><span class="c-it">■ Quest items</span><span class="c-en">■ Enemies</span><span class="g-skl">■ Skill gems</span><span class="g-sup">■ Support gems</span></span></div>
  </div>
@@ -344,7 +349,9 @@ footer ul{columns:2 260px;padding-left:1.1em;margin:8px 0 0}
    d objective bullets (detailed) · s objective bullets (short)
    f find it (detailed) · fs find it (short) · t speed tip (detailed) · ts speed tip (short)
    x optional (folded) · loot other rewards "Reward: Source @ Where" (folded)
-   h zones you visit from inside this one before it is finished (entering them doesn't complete it) */
+   h zones you visit from inside this one before it is finished (entering them doesn't complete it)
+   k marks a later, second step in a zone that already has one (Cemetery: back for Lachlann after the
+     dungeons). It gets its own id, and auto-track picks it once the steps between the two are done or visited. */
 const ACTS=[
 {n:1,name:"Ogham",note:"",ns:"",z:[
 {n:"The Riverbank",lv:1,
@@ -386,11 +393,12 @@ const ACTS=[
  t:"<b>Stand at the Checkpoint while Una sings</b>: you can walk through the roots before she finishes. The Rotten Druid is often off your path; only go if you need his support gem.",ts:"Walk through the roots while Una sings.",
  loot:["Uncut Support Gem: The Rotten Druid"]},
 {n:"Cemetery of the Eternals",lv:7,h:["Mausoleum of the Praetor","Tomb of the Consort"],
- d:["Clear both dungeons (Mausoleum and Tomb) for 2 keys.","Open the Memorial Gate and kill Lachlann."],
- s:["2 dungeons = 2 keys","Kill Lachlann"],
- f:"Circle out from the Waypoint, a little in from the wall. <strong>One dungeon often shares a wall with the Memorial Gate.</strong> The ring sarcophagus is near the Checkpoint.",fs:"Circle from the Waypoint. The gate is near a dungeon.",
- t:"<b>Do the Mausoleum (Draven) first</b>, teleport back, then the Tomb (Asinia). <b>Leave Count Lachlann's Ring on the ground</b>: it only starts Una's cutscene, and the Hooded One opens at the end of Act 1 anyway.",ts:"Mausoleum first. Leave the ring.",
- loot:["Iron Ring or Lazuli Ring: Sarcophagus","Level 3 Skill Gem: Lachlann"]},
+ d:["Find both dungeons (Mausoleum and Tomb) and clear them for the 2 Memorial Gate keys."],
+ s:["2 dungeons = 2 keys"],
+ f:"Circle out from the Waypoint, a little in from the wall. <strong>One dungeon often shares a wall with the Memorial Gate.</strong>",fs:"Circle from the Waypoint, a little in from the wall.",
+ t:"<b>Do the Mausoleum (Draven) first</b>, teleport back, then the Tomb (Asinia).",ts:"Mausoleum first.",
+ x:"Sarcophagus near the Checkpoint (Iron or Lazuli Ring): only look for it if you play an attack build that needs another Iron Ring.",
+ loot:["Iron Ring or Lazuli Ring: Sarcophagus"]},
 {n:"Mausoleum of the Praetor",lv:8,
  d:["Kill Draven, the Eternal Praetor for a key."],
  s:["Kill Draven (key)"],
@@ -403,6 +411,13 @@ const ACTS=[
  f:"Check the alcove next to the start room and follow its edge. She is usually deeper in, toward the upper part.",fs:"Alcove by the start, then deep and up.",
  t:"<b>The support gem is in a rare chest (Haunted Treasure). Kill the ghost guarding it first.</b> If you open it and die, the gem is lost.",ts:"Kill the ghost before the rare chest.",
  loot:["Uncut Support Gem: rare chest (Haunted Treasure)"]},
+{n:"Cemetery of the Eternals",k:"lachlann",lv:7,
+ d:["Open the Memorial Gate with the 2 keys and kill Lachlann."],
+ s:["Memorial Gate: kill Lachlann"],
+ f:"<strong>The Memorial Gate often shares a wall with one of the dungeons.</strong>",fs:"The gate is near a dungeon.",
+ t:"<b>Only take the quest item from Lachlann if you need a respec</b>, leave it on the ground.",ts:"Only take quest item if you need respec.",
+ x:"Iron Ring not taken yet? The sarcophagus near the Checkpoint gives an Iron or Lazuli Ring. Only worth it for attack builds that need another Iron Ring.",
+ loot:["Level 3 Skill Gem: Lachlann"]},
 {n:"Hunting Grounds",lv:10,rw:"2 Passive Skill Points (The Crowbell)",
  d:["Kill The Crowbell.","Do the Dryadic Ritual and kill the Dryad."],
  s:["Kill the Crowbell","Ritual + Dryad"],
@@ -762,7 +777,7 @@ const lgLine=(n,name)=>{const r=(LEAGUE[n]||{})[name];if(!r)return "";
 /* "Reward: Source @ Where": Where is only given when the reward is handed out somewhere other than the card's zone. */
 const loot=r=>{const i=r.indexOf(": "),rest=r.slice(i+2),j=rest.indexOf(" @ ");return {reward:r.slice(0,i),source:j<0?rest:rest.slice(0,j),where:j<0?"":rest.slice(j+3)}};
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const all=[];ACTS.forEach(a=>a.z.forEach((z,i)=>all.push({act:a,i,id:`a${a.n}-${slug(z.n)}`,z,lv:z.lv})));
+const all=[];ACTS.forEach(a=>a.z.forEach((z,i)=>all.push({act:a,i,id:`a${a.n}-${slug(z.n)}${z.k?"-"+z.k:""}`,z,lv:z.lv})));
 const $=id=>document.getElementById(id);
 const LS="poe2lv:v2";let S=null;
 try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}
@@ -773,6 +788,8 @@ if(!Array.isArray(S.log))S.log=[];if(![1,2,3].includes(S.n))S.n=1;
 if(!S.one){S.n=1;S.one=1} /* one card at a time became the default (Dec 2026); switch everyone once */
 if("compact" in S){if(S.compact)S.short=true;delete S.compact} /* Compact used to be its own switch */
 delete S.foldEx;delete S.showEx; /* old extras switches, no longer used */
+/* The Cemetery became two steps (Dec 2026). If the old single step was done, Lachlann was too. */
+if(!S.lach){if(S["a1-cemetery-of-the-eternals"])S["a1-cemetery-of-the-eternals-lachlann"]=true;S.lach=1}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const left=()=>all.filter(s=>!S[s.id]);
 /* Steps in the order to show them: always the guide's order. With auto-track, the zone you are in
@@ -794,7 +811,7 @@ const card=(s,k,solo)=>{const z=s.z,a=s.act,sh=!!S.short;
  <div class="do">${lab("do","Objective")}<ul>${dos.map(x=>`<li>${x}</li>`).join("")}</ul></div>
  ${find?`<div class="find">${lab("find","Find it")}<p>${find}</p></div>`:""}
  </div><div class="c2">
- ${lgLine(a.n,z.n)}
+ ${z.k?"":lgLine(a.n,z.n)}
  ${tip?`<div class="speed">${lab("speed","Speed tip")}<p>${tip}</p></div>`:""}
  ${L.length?`<details class="fold"${op}><summary>${lab("loot",`Other rewards (${L.length})`)}</summary><ul>${L.map(r=>{const p=loot(r);return `<li><b class="${gem(p.reward)}">${p.reward}</b> · ${p.source}${p.where?` (at ${p.where})`:""}</li>`}).join("")}</ul></details>`:""}
  ${z.x?`<details class="fold"${op}><summary>${lab("opt","Optional")}</summary><p>${z.x}</p></details>`:""}
@@ -874,7 +891,7 @@ document.addEventListener("keydown",e=>{const t=e.target;if((e.key==="Enter"||e.
 let prevS=null,toastT=0;
 const toast=$("toast");
 const endUndo=()=>{prevS=null;clearTimeout(toastT);toast.hidden=true;toast.classList.remove("run")};
-const keep=()=>({log:[],one:1,n:S.n,short:S.short,hideLg:S.hideLg,hideSp:S.hideSp});
+const keep=()=>({log:[],one:1,lach:1,n:S.n,short:S.short,hideLg:S.hideLg,hideSp:S.hideSp});
 /* Compact = short text + the tighter layout, one switch. */
 const views=()=>{document.body.classList.toggle("compact",!!S.short);document.body.classList.toggle("no-lg",!!S.hideLg);document.body.classList.toggle("no-sp",!!S.hideSp);
  document.querySelectorAll("[data-tg]").forEach(b=>b.setAttribute("aria-pressed",String(!!S[b.dataset.tg])));fit()};

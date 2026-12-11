@@ -42,7 +42,7 @@ Correction from play (2026-12-10): the Act 1 support gem is in a rare chest in t
 - Red Vale: open every Refined Arms chest, which together drop one of every martial weapon type.
 - Town: don't identify magic items you won't use. Check Renly for movement-speed boots. Attack builds check Renly for weapons and gloves, casters and minion builds check Una.
 - Grim Tangle: stand at the Checkpoint while Una sings, and walk through the roots before her animation ends.
-- Cemetery: leave Count Lachlann's Ring on the ground to skip the cutscene (the Hooded One unlocks at the end of the act anyway).
+- Cemetery: only take Count Lachlann's Ring if you need a respec; otherwise leave it on the ground. Only look for the ring sarcophagus if you play an attack build that needs another Iron Ring.
 - Tomb: kill the Haunted Treasure ghost before opening it.
 - Freythorn: trails of darkness from completed rituals point to the others. Take the Sapphire Charm from Finn for Geonor.
 - Farmlands: the wagon blockage is there about 9 times in 10. Pounce needs a spare level-3 gem, a talisman and 9 Strength and Intelligence.

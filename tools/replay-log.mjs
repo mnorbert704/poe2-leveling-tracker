@@ -5,7 +5,7 @@ import fs from "node:fs";
 
 const [page, logPath, ...rest] = process.argv.slice(2);
 const traceRun = rest[0] === "--trace" ? +rest[1] : 0;
-let html = fs.readFileSync(page, "utf8");
+let html = fs.readFileSync(page, "utf8").replace(/\r\n/g, "\n");
 // Test hook: expose the page's internals without changing how they work.
 const anchor = "views();render();\n}";
 if (!html.includes(anchor)) throw new Error("hook anchor not found");

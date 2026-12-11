@@ -34,7 +34,8 @@
 ### 6. Cemetery of the Eternals
 - **Do:** enter both dungeons (Tomb of the Consort and Mausoleum of the Praetor) for the 2 Memorial Key Pieces, then kill Lachlann at the **Memorial Gate**.
 - **Find it:** sweep clockwise or counterclockwise from the Waypoint, slightly in from the wall. **One dungeon entrance often shares a wall with the Memorial Gate**, so check there first.
-- **Optional:** the Ancient Ruin sarcophagus gives a guaranteed ring.
+- **Optional:** the sarcophagus near the Checkpoint gives an Iron or Lazuli Ring. Only look for it if you play an attack build that needs another Iron Ring.
+- **Quest item:** only take Count Lachlann's Ring if you need a respec; otherwise leave it on the ground.
 
 ### 7. Mausoleum of the Praetor (Draven). Do this one first.
 - **Find it:** the map is a grid of about 6×7 tiles, and you enter near a corner. **Go diagonally to the round Wheel Tile in the middle**, then keep going on that diagonal to the opposite corner. If Draven isn't there, check the long wall in line with your entrance. **Draven's arena has a ribbed edge.**

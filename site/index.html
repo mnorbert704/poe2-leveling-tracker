@@ -108,6 +108,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.08
 .lg svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;position:relative;top:2px}
 .lg b{color:var(--ink)}
 .lg.none{opacity:.7}
+.nx{margin:0;font-size:17px;color:var(--ink);border-left:3px solid #dcc27e;background:color-mix(in srgb,#dcc27e 8%,transparent);padding:6px 10px;border-radius:0 6px 6px 0;display:flex;gap:6px;align-items:baseline}
+.nx svg{width:14px;height:14px;flex:none;fill:none;stroke:#dcc27e;stroke-width:1.8;position:relative;top:2px}
+body.compact .nx{font-size:15px;padding:4px 10px}
 /* Folded extras */
 .fold{border-top:1px solid var(--line);padding-top:8px;font-size:16px}
 .fold+.fold{border-top:0;padding-top:0}
@@ -367,6 +370,7 @@ footer ul{columns:2 260px;padding-left:1.1em;margin:8px 0 0}
    f find it (detailed) · fs find it (short) · t speed tip (detailed) · ts speed tip (short)
    x optional (folded) · loot other rewards "Reward: Source @ Where" (folded)
    h zones you visit from inside this one before it is finished (entering them doesn't complete it)
+   nx the island to sail to next (Act 4: only on an island's last part; Black Chambers names the first)
    k marks a later, second step in a zone that already has one (Cemetery: back for Lachlann after the
      dungeons). It gets its own id, and auto-track picks it once the steps between the two are done or visited. */
 const ACTS=[
@@ -668,7 +672,7 @@ const ACTS=[
  d:["Put the heart on the altar (top right) and stab it."],
  s:["Heart on the altar"],
  f:"<strong>Follow the town crier's chanting.</strong> The boss is at the edge of the pyramid.",fs:"Follow the chanting."},
-{n:"The Black Chambers",lv:45,
+{n:"The Black Chambers",lv:45,nx:"Whakapanu Island",
  d:["Kill Doryani (3 phases)."],
  s:["Kill Doryani"],
  f:"A rectangle in 3 parts. <strong>Go straight to the far end over 2 bridges.</strong>",fs:"Straight ahead, 2 bridges.",
@@ -680,12 +684,12 @@ const ACTS=[
  f:"The edge across from the first Checkpoint. Look for a <strong>hook-shaped beach</strong>. The exit is not always opposite.",fs:"Hook-shaped beach.",
  t:"Shark Pit: take the fin to Kaimana for a level 11 gem and a blessing, if it's on your path.",ts:"Shark fin if on the way.",
  x:"Crabshell Cavern (Clawcrunch): support gem."},
-{n:"Singing Caverns",lv:49,
+{n:"Singing Caverns",lv:49,nx:"Shrike Island",
  d:["Kill Diamora."],
  s:["Kill Diamora"],
  f:"<strong>Go around the lake</strong> to the far side.",fs:"Around the lake.",
  x:"Beckoning Clam: pearl, traded for a rare amulet."},
-{n:"Shrike Island",lv:47,
+{n:"Shrike Island",lv:47,nx:"Abandoned Prison",
  d:["Get the Torn Map Piece at the Corpse Nest.","Kill the Scourge of the Skies."],
  s:["Map piece (Corpse Nest)","Kill the Scourge of the Skies"],
  f:"Main path. <strong>The Corpse Nest is by a Checkpoint</strong> before the arena.",fs:"Nest by the Checkpoint.",
@@ -695,7 +699,7 @@ const ACTS=[
  s:["Chapel Key","Kill Forael, use the Goddess"],
  f:"<strong>Outer wall on the ship's side.</strong> Follow it around the bend.",fs:"Ship-side wall.",
  t:"Skip the Armoury and the Forgotten Cells.",ts:"Skip the side rooms."},
-{n:"Solitary Confinement",lv:52,
+{n:"Solitary Confinement",lv:52,nx:"Isle of Kin",
  d:["Kill The Prisoner."],
  s:["Kill the Prisoner"],
  f:"<strong>Follow the wall where the waves hit.</strong>",fs:"Wave-side wall.",
@@ -705,7 +709,7 @@ const ACTS=[
  s:["Map piece","Kill Mimok"],
  f:"Into the quarry. <strong>Follow the first far wall away from the start.</strong>",fs:"Far wall from the start.",
  x:"Primal Arena: Greater Blank Rune. Doomed Mine / Beast Pen: gems."},
-{n:"Volcanic Warrens",lv:51,
+{n:"Volcanic Warrens",lv:51,nx:"Eye of Hinekora",
  d:["Kill Krutog, then portal to Kingsmarch."],
  s:["Kill Krutog"],
  f:"Far end of the cave. <strong>Stay in the big tunnels.</strong> Following walls does not work here.",fs:"Big tunnels.",
@@ -721,20 +725,20 @@ const ACTS=[
  s:["3 totems","Kill Yama"],
  f:"<strong>A rectangle: a test in 3 corners, Yama in the 4th.</strong> Follow the left wall.",fs:"Left wall, 4 corners.",
  t:"Tattoos: <b>+5% Fire/Cold/Lightning res</b> for most builds. Yama has low life and is easy to stun.",ts:"Take the res tattoos."},
-{n:"Trial of the Ancestors",lv:51,rw:"2 Passive Skill Points",
+{n:"Trial of the Ancestors",lv:51,nx:"Kedge Bay",rw:"2 Passive Skill Points",
  d:["Talk to Navali and Hinekora."],
  s:["Navali + Hinekora"]},
-{n:"Kedge Bay",lv:46,
+{n:"Kedge Bay",lv:46,nx:"Journey's End",
  d:["Get the Torn Map Piece (Dead Man's Chest or Smuggler's Stash)."],
  s:["Map piece"],
  f:"Coast path away from the ship. <strong>The Stash is next to a Checkpoint.</strong>",fs:"Stash by a Checkpoint.",
  t:"<b>Skip Doran, the Deft</b>: he moves a lot and only drops loot.",ts:"Skip Doran.",
  x:"Abandoned Ship: Jeweller's Orb."},
-{n:"Journey's End",lv:47,rw:"2 Passive Skill Points (Omniphobia)",
+{n:"Journey's End",lv:47,nx:"Plunder's Point",rw:"2 Passive Skill Points (Omniphobia)",
  d:["Kill Captain Hartlin for Verisium.","Do the Freya, Dannig and totem steps.","Kill Omniphobia, then talk to Tujen in town."],
  s:["Kill Hartlin","Freya, Dannig, totems","Kill Omniphobia, then Tujen"],
  f:"Main winding path to the far end. Skip the side paths to the wrecks.",fs:"Main path, skip the wrecks."},
-{n:"Plunder's Point",lv:53,rw:"Verisium Anvil",
+{n:"Plunder's Point",lv:53,nx:"Arastas",rw:"Verisium Anvil",
  d:["Hand in all 4 map pieces in Kingsmarch first.","Dannig is at the Expedition Site, Farrow at the Deserted Post."],
  s:["Hand in 4 map pieces","Dannig + Farrow"],
  t:"<b>Don't skip this</b>: it unlocks runeforging.",ts:"Unlocks runeforging."},
@@ -744,7 +748,7 @@ const ACTS=[
  f:"Follow Lorandis to the chapel, then <strong>the upper wall of the ridge</strong>.",fs:"Chapel, then the upper wall.",
  t:"Make Torvian's thrown stones hit the 2 priests above to start the fight.",ts:"His stones must hit the priests.",
  x:"<b>Evening Bell = 3 Exalts, Morning Bell = 3 Regals.</b> Worth it."},
-{n:"The Excavation",lv:52,
+{n:"The Excavation",lv:52,nx:"Ngakanu",
  d:["Kill Benedictus at the Precursor Forge."],
  s:["Kill Benedictus"],
  f:"Two parts joined by a middle hub. <strong>Any outer wall leads to the boss.</strong>",fs:"Any outer wall.",
@@ -775,6 +779,7 @@ const ICON={
  lg:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 14.2 8 8 14.2 1.8 8z"/><path d="M8 5.2 10.8 8 8 10.8 5.2 8z"/></svg>',
  loot:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6.5h12v7H2z"/><path d="M2 6.5 3.6 2.5h8.8L14 6.5"/><path d="M8 6.5v3"/></svg>',
  opt:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 5v6M5 8h6"/></svg>',
+ sail:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8v9.4M8 2.5 13 10H8M8 4 4 10h4"/><path d="M2 11.5h12l-2 2.7H4z"/></svg>',
  map:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5 5.5 2l5 1.5 4-1.5v10.5l-4 1.5-5-1.5-4 1.5z"/><path d="M5.5 2v10.5M10.5 3.5V14"/></svg>'};
 /* Odealo walkthrough sections with a hand-drawn layout map and landmark screenshots, per act, as the
    headings read on their pages (checked unique, Dec 2026). Links use a text fragment (#:~:text=) to
@@ -832,6 +837,7 @@ const card=(s,k,solo)=>{const z=s.z,a=s.act,sh=!!S.short;
  <div class="cbody"><div class="c1">
  <div class="do">${lab("do","Objective")}<ul>${dos.map(x=>`<li>${x}</li>`).join("")}</ul></div>
  ${find?`<div class="find">${lab("find","Find it")}<p>${find}</p></div>`:""}
+ ${z.nx?`<p class="nx">${ICON.sail}<span>Next island: ${z.nx}</span></p>`:""}
  </div><div class="c2">
  ${z.k?"":lgLine(a.n,z.n)}
  ${tip?`<div class="speed">${lab("speed","Speed tip")}<p>${tip}</p></div>`:""}

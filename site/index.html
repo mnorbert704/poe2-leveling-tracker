@@ -811,9 +811,13 @@ if(!S.lach){if(S["a1-cemetery-of-the-eternals"])S["a1-cemetery-of-the-eternals-l
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const left=()=>all.filter(s=>!S[s.id]);
 /* Steps in the order to show them: always the guide's order. With auto-track, the zone you are in
-   (S.here) is pulled to the front as Now; every other open step keeps its place, earliest first. */
-const order=()=>{const L=left(),h=L.find(s=>s.id===S.here);
- return h?[h,...L.filter(s=>s!==h)]:L};
+   (S.here) is pulled to the front as Now; every other open step keeps its place, earliest first.
+   An open step before the furthest done step that you never entered (for example The Riverbank
+   when tracking started in Clearfell) was skipped: it goes to the end instead of becoming Now. */
+const order=()=>{const L=left(),h=L.find(s=>s.id===S.here),seen=S.seen||[];
+ let far=-1;all.forEach((s,k)=>{if(S[s.id])far=k});
+ const gap=s=>all.indexOf(s)<far&&!seen.includes(s.id),R=[...L.filter(s=>!gap(s)),...L.filter(gap)];
+ return h?[h,...R.filter(s=>s!==h)]:R};
 /* Narrow screens never show more than 2 steps. */
 const narrow=matchMedia("(max-width:1100px)");
 const shown=()=>narrow.matches?Math.min(S.n,2):S.n;

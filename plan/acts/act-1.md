@@ -40,10 +40,11 @@
 ### 7. Mausoleum of the Praetor (Draven). Do this one first.
 - **Find it:** the map is a grid of about 6×7 tiles, and you enter near a corner. **Go diagonally to the round Wheel Tile in the middle**, then keep going on that diagonal to the opposite corner. If Draven isn't there, check the long wall in line with your entrance. **Draven's arena has a ribbed edge.**
 - **Tip:** kill Draven first, then leave and re-enter for Asinia. Her drops scale with the higher area level.
+- **Optional:** Forgotten Riches (a level 1 Uncut Support Gem, plus gold and loot). Pull the hidden lever: a pillar switch lights up near you.
 
 ### 8. Tomb of the Consort (Asinia)
 - **Find it:** check the alcove next to the starting room and follow the edge it connects to. Asinia is usually further in, toward the upper section. At a dead end, go back to the last junction and head inward.
-- **Optional:** Haunted Treasure (a support gem). Kill the guardian first.
+- **Optional:** Haunted Treasure (a level 1 Uncut Support Gem). Kill the guardian first.
 
 ### 9. Hunting Grounds
 - **Do:** ★ kill **The Crowbell** for **2 Passive Skill Points** and a gem.

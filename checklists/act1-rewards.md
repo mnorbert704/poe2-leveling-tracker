@@ -22,7 +22,8 @@
 | Level 3 Skill Gem | The Rust King | The Red Vale |
 | Uncut Support Gem | The Rotten Druid | The Grim Tangle |
 | Iron Ring or Lazuli Ring | Sarcophagus | Cemetery of the Eternals |
-| Uncut Support Gem | Rare chest (Haunted Treasure) | Tomb of the Consort |
+| Uncut Support Gem (Level 1) | Forgotten Riches chest (hidden lever) | Mausoleum of the Praetor |
+| Uncut Support Gem (Level 1) | Rare chest (Haunted Treasure) | Tomb of the Consort |
 | Level 3 Skill Gem | Lachlann | Cemetery of the Eternals |
 | Uncut Support Gem | Dryadic Ritual | Hunting Grounds |
 | Level 3 Skill Gem | The Crowbell | Hunting Grounds |
@@ -32,7 +33,7 @@
 | Level 5 Skill Gem | Leitis (after The Executioner) | Clearfell Encampment |
 | Uncut Support Gem | The Gallows | The Manor Ramparts |
 
-Correction from play (2026-12-10): the Act 1 support gem is in a rare chest in the Tomb of the Consort. Forgotten Riches in the Mausoleum gives gold and loot only, which matches the domistae guide. The Mobalytics table was wrong about this.
+Correction from play (2026-12-13): both dungeons give a level 1 Uncut Support Gem: the Forgotten Riches chest in the Mausoleum of the Praetor (behind the hidden lever) and the rare chest (Haunted Treasure) in the Tomb of the Consort. This replaces the 2026-12-10 note that the Mausoleum chest gives gold and loot only.
 
 ## Speed tips from the same guide (also on the site's cards)
 - Riverbank: sprint past every monster to the Miller. Keep your life topped up for his slam.

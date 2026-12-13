@@ -918,7 +918,10 @@ const keep=()=>({log:[],one:1,lach:1,n:S.n,short:S.short,hideLg:S.hideLg,hideSp:
 const views=()=>{document.body.classList.toggle("compact",!!S.short);document.body.classList.toggle("no-lg",!!S.hideLg);document.body.classList.toggle("no-sp",!!S.hideSp);
  document.querySelectorAll("[data-tg]").forEach(b=>b.setAttribute("aria-pressed",String(!!S[b.dataset.tg])));fit()};
 /* A log entry is one zone id, or a list of ids completed together (auto-track). */
-const undoLast=()=>{const e=S.log.pop();[].concat(e||[]).forEach(id=>delete S[id]);save();render()};
+/* The step Undo brings back becomes Now, even over the zone auto-track has pinned (S.here);
+   the next zone change moves it on again. */
+const undoLast=()=>{const ids=[].concat(S.log.pop()||[]);ids.forEach(id=>delete S[id]);
+ if(ids.length)S.here=ids.reduce((a,b)=>all.findIndex(s=>s.id===b)<all.findIndex(s=>s.id===a)?b:a);save();render()};
 document.addEventListener("click",e=>{if(e.target.closest("details,a"))return;
  const b=e.target.closest("button,.card[data-done]");if(!b/*app*/||b.closest("#trk")/*/app*/)return;
  if(b.id==="undoclear"){if(prevS){S=prevS;save();render();views()}endUndo();return}

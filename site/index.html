@@ -30,6 +30,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.08
 .trk[hidden]{display:none}
 .trk .btn{min-height:36px;padding:6px 12px;font-size:14px}
 .trk .btn.on{border-color:#6dbfb5;color:#9fe0d6}
+.trk #upd{margin-left:auto}
 .trk input{font:inherit;font-size:14px;padding:6px 10px;min-height:36px;width:min(460px,80vw);background:#26201b;color:var(--bone);border:1px solid #4a4035;border-radius:6px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6b604f;margin-right:6px}
 .dot.live{background:#6dbfb5;box-shadow:0 0 0 3px rgba(109,191,181,.25)}
@@ -108,9 +109,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.08
 .lg svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;position:relative;top:2px}
 .lg b{color:var(--ink)}
 .lg.none{opacity:.7}
-.nx{margin:0;font-size:17px;color:var(--ink);border-left:3px solid #dcc27e;background:color-mix(in srgb,#dcc27e 8%,transparent);padding:6px 10px;border-radius:0 6px 6px 0;display:flex;gap:6px;align-items:baseline}
-.nx svg{width:14px;height:14px;flex:none;fill:none;stroke:#dcc27e;stroke-width:1.8;position:relative;top:2px}
-body.compact .nx{font-size:15px;padding:4px 10px}
+.nxh{color:#dcc27e;white-space:nowrap}
 /* Folded extras */
 .fold{border-top:1px solid var(--line);padding-top:8px;font-size:16px}
 .fold+.fold{border-top:0;padding-top:0}
@@ -240,6 +239,7 @@ footer ul{columns:2 260px;padding-left:1.1em;margin:8px 0 0}
    <button class="btn" type="button" id="trkapp" hidden>Install as app</button>
    <span id="trks" role="status"><span class="dot"></span>Off. Moves the route on by itself when you change zone in the game.</span>
    <span id="trkpath" hidden><input id="trkin" type="text" spellcheck="false" placeholder="Full path to Path of Exile 2\logs\Client.txt" aria-label="Path to Client.txt"> <button class="btn" type="button" id="trkuse">Use this file</button></span>
+   <button class="btn" type="button" id="upd" hidden title="Look for a newer version of the app on GitHub">Check for updates</button>
   </div><!--/app-->
   <!--web--><!-- Website only: points to the Windows app. electron/prepare.mjs leaves it out of the app. -->
   <p class="getapp"><a class="btn" href="https://github.com/mnorbert704/poe2-leveling-tracker" target="_blank" rel="noopener" title="Download the free Windows app (opens GitHub in a new tab)">Auto-track zones ↗</a><span>Get the free Windows app: it reads the game's log and moves the route on by itself every time you change zone.</span></p><!--/web-->
@@ -370,7 +370,7 @@ footer ul{columns:2 260px;padding-left:1.1em;margin:8px 0 0}
    f find it (detailed) · fs find it (short) · t speed tip (detailed) · ts speed tip (short)
    x optional (folded) · loot other rewards "Reward: Source @ Where" (folded)
    h zones you visit from inside this one before it is finished (entering them doesn't complete it)
-   nx the island to sail to next (Act 4: only on an island's last part; Black Chambers names the first)
+   nx the island to sail to next, shown after the title (Act 4: only on an island's last part; Black Chambers names the first)
    k marks a later, second step in a zone that already has one (Cemetery: back for Lachlann after the
      dungeons). It gets its own id, and auto-track picks it once the steps between the two are done or visited. */
 const ACTS=[
@@ -779,7 +779,6 @@ const ICON={
  lg:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 14.2 8 8 14.2 1.8 8z"/><path d="M8 5.2 10.8 8 8 10.8 5.2 8z"/></svg>',
  loot:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6.5h12v7H2z"/><path d="M2 6.5 3.6 2.5h8.8L14 6.5"/><path d="M8 6.5v3"/></svg>',
  opt:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 5v6M5 8h6"/></svg>',
- sail:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8v9.4M8 2.5 13 10H8M8 4 4 10h4"/><path d="M2 11.5h12l-2 2.7H4z"/></svg>',
  map:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5 5.5 2l5 1.5 4-1.5v10.5l-4 1.5-5-1.5-4 1.5z"/><path d="M5.5 2v10.5M10.5 3.5V14"/></svg>'};
 /* Odealo walkthrough sections with a hand-drawn layout map and landmark screenshots, per act, as the
    headings read on their pages (checked unique, Dec 2026). Links use a text fragment (#:~:text=) to
@@ -792,6 +791,8 @@ const ODEALO={
 const mapLink=(act,name)=>{const h=(ODEALO[act]||[]).find(x=>x.replace(/^\d+\. /,"")===name);if(!h)return "";
  const u=`https://odealo.com/articles/path-of-exile-2-campaign-guide-act-${act}-walkthrough#:~:text=${encodeURIComponent(h).replace(/-/g,"%2D")}`;
  return `<a class="map" href="${u}" target="_blank" rel="noopener" title="Layout map and landmark pictures for this zone (Odealo walkthrough, opens in a new tab)">${ICON.map}Map &amp; pictures ↗</a>`};
+/* Names shortened where a title also names the next island (Act 4). */
+const SHORT={"Trial of the Ancestors":"Trial of the A.","Solitary Confinement":"Solitary Conf."};
 const lab=(ic,t)=>`<span class="k" title="${t}">${ICON[ic]}<em>${t}</em></span>`;
 /* Gem rewards get their own colour: skill gems blue, support gems pink. */
 const gem=t=>/Support Gem/i.test(t)?"g-sup":/Skill Gem/i.test(t)?"g-skl":"";
@@ -831,13 +832,12 @@ const card=(s,k,solo)=>{const z=s.z,a=s.act,sh=!!S.short;
  const dos=(sh&&z.s)||z.d,find=sh?(z.fs||z.f):z.f,tip=sh?(z.ts||z.t):z.t,note=sh?a.ns:a.note,L=z.loot||[],op=sh?"":" open"; /* extras are open in Detailed, folded in Compact */
  return `<article class="card${k?"":" now"}${solo?" solo":""}" data-done="${s.id}" role="button" tabindex="0" title="Click the card to complete this step">
  <div class="tag"><span class="pos">${["Now","Next","Then"][k]} <span class="hint">· click to complete</span></span><span>Act ${a.n} · ${s.i+1}/${a.z.length} · area lvl ${z.lv}</span></div>
- <div class="hd"><h3>${z.n}</h3>${mapLink(a.n,z.n)}</div>
+ <div class="hd"><h3${z.nx?` title="${z.n}, then sail to ${z.nx}"`:""}>${z.nx?`${SHORT[z.n]||z.n} <span class="nxh">→ ${SHORT[z.nx]||z.nx}</span>`:z.n}</h3>${mapLink(a.n,z.n)}</div>
  ${s.i===0&&note?`<p class="note">${note}</p>`:""}
  ${z.rw?`<p class="rw">★ ${z.rw}</p>`:""}
  <div class="cbody"><div class="c1">
  <div class="do">${lab("do","Objective")}<ul>${dos.map(x=>`<li>${x}</li>`).join("")}</ul></div>
  ${find?`<div class="find">${lab("find","Find it")}<p>${find}</p></div>`:""}
- ${z.nx?`<p class="nx">${ICON.sail}<span>Next island: ${z.nx}</span></p>`:""}
  </div><div class="c2">
  ${z.k?"":lgLine(a.n,z.n)}
  ${tip?`<div class="speed">${lab("speed","Speed tip")}<p>${tip}</p></div>`:""}
@@ -1054,6 +1054,13 @@ const initDesk=async()=>{try{DESK=window.poe2desk||null;
  if(appState==="available"||(appState==="installed"&&DESK.install.open)){trkbtn.hidden=true;trkapp.hidden=false;trkapp.textContent=appState==="installed"?"Open app":"Install as app";
   status("Auto-track works in the desktop app, which follows the game log live.");$("trk").hidden=false;fit()}}catch(e){}};
 if(window.claude||window.poe2desk)initDesk();else addEventListener("load",initDesk);
+/* Check for updates: the Windows app looks once at start; this button looks again. A found update
+   downloads by itself and the app asks to restart. */
+const upd=$("upd");
+if(window.poe2desk&&window.poe2desk.update){upd.hidden=false;
+ upd.onclick=async()=>{upd.disabled=true;upd.textContent="Checking…";let r;try{r=await window.poe2desk.update.check()}catch(e){r={state:"error"}}
+  upd.textContent={latest:`Up to date (${r.current})`,available:`Downloading ${r.version}…`,ready:`${r.version} is ready`,dev:"Updates: installed app only"}[r.state]||"Check failed, try again";
+  upd.disabled=false;setTimeout(()=>{upd.textContent="Check for updates"},r.state==="available"?60000:6000)}}
 /*/app*/
 
 views();render();

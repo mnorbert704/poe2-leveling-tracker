@@ -32,4 +32,6 @@ contextBridge.exposeInMainWorld("poe2desk", {
   registry: () => ipcRenderer.invoke("registry"),
   tail,
   permissions: { state: async () => "granted" },
+  /* Only in this app: the page's "Check for updates" button. */
+  update: { check: () => ipcRenderer.invoke("update:check") },
 });

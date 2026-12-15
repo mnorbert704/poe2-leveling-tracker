@@ -96,25 +96,42 @@ ipcMain.on("tail:start", (e, id, file) => {
   read();
 });
 
-/* ---------- Updates from GitHub Releases ---------- */
+/* ---------- Updates from GitHub Releases ----------
+   One check when the app starts, then only when you press "Check for updates" on the page.
+   A found update downloads by itself and asks to restart; "Later" installs it when you close the app. */
+let ready = null, offering = false, lang = "en";
+ipcMain.on("lang", (_e, l) => { lang = l === "hu" ? "hu" : "en"; });
+/* The update dialog in the page's language. */
+const TXT = {
+  en: { buttons: ["Restart now", "Later"], title: "Update ready", message: v => `Version ${v} is ready.`, detail: "Restart now to use it. If you choose Later, it installs when you close the app." },
+  hu: { buttons: ["Újraindítás most", "Később"], title: "Frissítés kész", message: v => `A(z) ${v} verzió kész.`, detail: "Indítsd újra most a használatához. Ha a Később gombot választod, az app bezárásakor települ." },
+};
+const offer = async () => {
+  if (!ready || !win || offering) return; offering = true;
+  const t = TXT[lang];
+  const { response } = await dialog.showMessageBox(win, {
+    type: "info", buttons: t.buttons, defaultId: 0, cancelId: 1,
+    title: t.title, message: t.message(ready.version), detail: t.detail,
+  });
+  offering = false;
+  if (response === 0) autoUpdater.quitAndInstall();
+};
+ipcMain.handle("update:check", async () => {
+  const current = app.getVersion();
+  if (!app.isPackaged) return { state: "dev", current }; // only the installed app updates itself
+  if (ready) { offer(); return { state: "ready", version: ready.version, current }; }
+  try {
+    const r = await autoUpdater.checkForUpdates();
+    return r && r.isUpdateAvailable ? { state: "available", version: r.updateInfo.version, current } : { state: "latest", current };
+  } catch (err) { return { state: "error", message: err.message, current }; }
+});
 function setupUpdates() {
-  if (!app.isPackaged) return; // only the installed app updates itself
+  if (!app.isPackaged) return;
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
-  let asked = false;
-  autoUpdater.on("update-downloaded", async info => {
-    if (asked || !win) return; asked = true;
-    const { response } = await dialog.showMessageBox(win, {
-      type: "info", buttons: ["Restart now", "Later"], defaultId: 0, cancelId: 1,
-      title: "Update ready", message: `Version ${info.version} is ready.`,
-      detail: "Restart now to use it. If you choose Later, it installs when you close the app.",
-    });
-    if (response === 0) autoUpdater.quitAndInstall();
-  });
+  autoUpdater.on("update-downloaded", info => { ready = info; offer(); });
   autoUpdater.on("error", err => console.error("Update check failed:", err.message));
-  const check = () => autoUpdater.checkForUpdates().catch(() => {});
-  check();
-  setInterval(check, 4 * 60 * 60 * 1000);
+  autoUpdater.checkForUpdates().catch(() => {});
 }
 
 /* npm run selftest: open the page, press Auto-track, report what it shows, quit. */

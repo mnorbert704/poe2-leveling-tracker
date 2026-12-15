@@ -28,6 +28,7 @@ The download is about 120 MB, so give it a minute. Paste it into Command Prompt,
 - **Detailed** or **Compact** text: switch between full sentences and the shortest possible version.
 - Hide the league rewards or the speed tips if you don't want them.
 - Click a card to complete it. **Undo** brings back the last step, and **Clear all** has a 5-second undo.
+- **English or Hungarian (Magyar):** the globe button switches the language. Item, zone and boss names and stat terms stay in English, as in the game.
 - Your progress is saved automatically.
 
 **Reference below the cards**
@@ -48,7 +49,7 @@ The app has everything the website has, plus **auto-track**:
 - **Never skips anything.** Zones you haven't visited stay open in the guide's order, so playing in a different order can't make you miss a reward.
 - **Ignores detours.** Towns, side areas and going back to a finished zone don't move the route.
 - **Finds the game by itself.** Steam and standalone installs are both detected; if yours isn't, paste the path to the game's `logs\Client.txt` once.
-- **Updates itself.** New versions download in the background, and the app asks you to restart when one is ready.
+- **Updates itself.** It checks for a new version when it starts, and the **Check for updates** button checks again. A new version downloads in the background, and the app asks you to restart when it's ready.
 - **Private.** It only reads the game's log on your own computer. Nothing is sent anywhere.
 
 ### Install

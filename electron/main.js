@@ -99,13 +99,19 @@ ipcMain.on("tail:start", (e, id, file) => {
 /* ---------- Updates from GitHub Releases ----------
    One check when the app starts, then only when you press "Check for updates" on the page.
    A found update downloads by itself and asks to restart; "Later" installs it when you close the app. */
-let ready = null, offering = false;
+let ready = null, offering = false, lang = "en";
+ipcMain.on("lang", (_e, l) => { lang = l === "hu" ? "hu" : "en"; });
+/* The update dialog in the page's language. */
+const TXT = {
+  en: { buttons: ["Restart now", "Later"], title: "Update ready", message: v => `Version ${v} is ready.`, detail: "Restart now to use it. If you choose Later, it installs when you close the app." },
+  hu: { buttons: ["Újraindítás most", "Később"], title: "Frissítés kész", message: v => `A(z) ${v} verzió kész.`, detail: "Indítsd újra most a használatához. Ha a Később gombot választod, az app bezárásakor települ." },
+};
 const offer = async () => {
   if (!ready || !win || offering) return; offering = true;
+  const t = TXT[lang];
   const { response } = await dialog.showMessageBox(win, {
-    type: "info", buttons: ["Restart now", "Later"], defaultId: 0, cancelId: 1,
-    title: "Update ready", message: `Version ${ready.version} is ready.`,
-    detail: "Restart now to use it. If you choose Later, it installs when you close the app.",
+    type: "info", buttons: t.buttons, defaultId: 0, cancelId: 1,
+    title: t.title, message: t.message(ready.version), detail: t.detail,
   });
   offering = false;
   if (response === 0) autoUpdater.quitAndInstall();

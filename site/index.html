@@ -45,6 +45,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.08
 .btn:hover{background:#332b24}
 .btn[aria-pressed=true]{background:var(--bone);color:var(--stone)}
 .btn:disabled{opacity:.4;cursor:default}
+.langbtn{display:inline-flex;align-items:center;gap:6px}
+.langbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5}
 .bar{height:6px;background:#2e2721;border-radius:99px;margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#3f9e94,#6dbfb5);border-radius:99px;transition:width .4s}
 .barl{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:14px;color:#b9ad96;margin-top:6px;gap:12px}
@@ -211,24 +213,25 @@ footer ul{columns:2 260px;padding-left:1.1em;margin:8px 0 0}
  <div class="wrap">
   <div class="tophead">
    <div>
-    <h1>PoE2 leveling route</h1>
+    <h1 data-t="h1">PoE2 leveling route</h1>
     <p class="where" id="where">Loading…</p>
    </div>
    <div class="ctl">
     <div class="seg nsel" role="group" aria-label="Steps shown">
-     <button class="btn" type="button" data-n="1" aria-pressed="true">1 step</button>
+     <button class="btn" type="button" data-n="1" aria-pressed="true" data-t="st1">1 step</button>
      <button class="btn" type="button" data-n="2" aria-pressed="false">2</button>
      <button class="btn" type="button" data-n="3" aria-pressed="false">3</button>
     </div>
     <div class="seg" role="group" aria-label="Text length">
-     <button class="btn" type="button" data-short="0" aria-pressed="true">Detailed</button>
-     <button class="btn" type="button" data-short="1" aria-pressed="false" title="Short text and a tighter layout">Compact</button>
+     <button class="btn" type="button" data-short="0" aria-pressed="true" data-t="det">Detailed</button>
+     <button class="btn" type="button" data-short="1" aria-pressed="false" title="Short text and a tighter layout" data-t="cmp">Compact</button>
     </div>
-    <button class="btn" type="button" data-tg="hideLg" aria-pressed="false">Hide league</button>
-    <button class="btn" type="button" data-tg="hideSp" aria-pressed="false">Hide tips</button>
+    <button class="btn" type="button" data-tg="hideLg" aria-pressed="false" data-t="hlg">Hide league</button>
+    <button class="btn" type="button" data-tg="hideSp" aria-pressed="false" data-t="hsp">Hide tips</button>
+    <button class="btn langbtn" type="button" id="lang"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c-2.3 2.4-2.3 10.2 0 12.6M8 1.7c2.3 2.4 2.3 10.2 0 12.6"/></svg><span id="langc">EN</span></button>
     <div class="resetwrap">
-     <button class="btn" type="button" id="reset">Clear all ticks</button>
-     <div class="toast" id="toast" role="status" hidden><span>All ticks cleared.</span><button class="btn" type="button" id="undoclear">Undo</button><i></i></div>
+     <button class="btn" type="button" id="reset" data-t="clr">Clear all ticks</button>
+     <div class="toast" id="toast" role="status" hidden><span data-t="clrd">All ticks cleared.</span><button class="btn" type="button" id="undoclear" data-t="undo">Undo</button><i></i></div>
     </div>
    </div>
   </div>
@@ -238,90 +241,90 @@ footer ul{columns:2 260px;padding-left:1.1em;margin:8px 0 0}
    <button class="btn" type="button" id="trkbtn">Auto-track zones</button>
    <button class="btn" type="button" id="trkapp" hidden>Install as app</button>
    <span id="trks" role="status"><span class="dot"></span>Off. Moves the route on by itself when you change zone in the game.</span>
-   <span id="trkpath" hidden><input id="trkin" type="text" spellcheck="false" placeholder="Full path to Path of Exile 2\logs\Client.txt" aria-label="Path to Client.txt"> <button class="btn" type="button" id="trkuse">Use this file</button></span>
-   <button class="btn" type="button" id="upd" hidden title="Look for a newer version of the app on GitHub">Check for updates</button>
+   <span id="trkpath" hidden><input id="trkin" type="text" spellcheck="false" placeholder="Full path to Path of Exile 2\logs\Client.txt" aria-label="Path to Client.txt"> <button class="btn" type="button" id="trkuse" data-t="use">Use this file</button></span>
+   <button class="btn" type="button" id="upd" hidden title="Look for a newer version of the app on GitHub" data-t="upd">Check for updates</button>
   </div><!--/app-->
   <!--web--><!-- Website only: points to the Windows app. electron/prepare.mjs leaves it out of the app. -->
-  <p class="getapp"><a class="btn" href="https://github.com/mnorbert704/poe2-leveling-tracker" target="_blank" rel="noopener" title="Download the free Windows app (opens GitHub in a new tab)">Auto-track zones ↗</a><span>Get the free Windows app: it reads the game's log and moves the route on by itself every time you change zone.</span></p><!--/web-->
+  <p class="getapp"><a class="btn" href="https://github.com/mnorbert704/poe2-leveling-tracker" target="_blank" rel="noopener" title="Download the free Windows app (opens GitHub in a new tab)" data-t="ga">Auto-track zones ↗</a><span data-t="gas">Get the free Windows app: it reads the game's log and moves the route on by itself every time you change zone.</span></p><!--/web-->
   <div class="bar"><i id="barfill" style="width:0"></i></div>
-  <div class="barl"><span><span id="barl"></span> · <span id="barr"></span></span><span class="legend"><span class="c-pl">■ Places</span><span class="c-it">■ Quest items</span><span class="c-en">■ Enemies</span><span class="g-skl">■ Skill gems</span><span class="g-sup">■ Support gems</span></span></div>
+  <div class="barl"><span><span id="barl"></span> · <span id="barr"></span></span><span class="legend"><span class="c-pl" data-t="lp">■ Places</span><span class="c-it" data-t="li">■ Quest items</span><span class="c-en" data-t="le">■ Enemies</span><span class="g-skl" data-t="lsk">■ Skill gems</span><span class="g-sup" data-t="lsu">■ Support gems</span></span></div>
  </div>
 </header>
 
 <main>
 <section class="band steps-band"><div class="wrap stepsrow" id="stepsrow">
- <button class="undo" type="button" id="undo" title="Bring back the last step you completed"><b>↶</b>Undo last</button>
+ <button class="undo" type="button" id="undo" title="Bring back the last step you completed"><b>↶</b><span data-t="ulx">Undo last</span></button>
  <div>
   <div class="steps" id="steps"></div>
  </div>
 </div></section>
 
 <section class="band ref"><div class="wrap">
- <h2>Speedrun rules</h2>
+ <h2 data-t="h_rules">Speedrun rules</h2>
  <ul class="tips">
-  <li><b>Play with urgency.</b>Spend as little time in town as you can. Aim for a campaign of about 5 hours.</li>
-  <li><b>Kill blue packs, skip white ones.</b>Magic monsters give about 3.5× the XP. Only clear white packs if you are under-leveled.</li>
-  <li><b>Watch your level.</b>Stay no more than 3 levels under the area level, plus 1 for every 16 character levels. If you fall further behind, farm a little.</li>
-  <li><b>Weapons from the Red Vale.</b>The weapon racks there drop a tier 2 martial weapon, which is faster than farming for one.</li>
-  <li><b>Fewer shop trips.</b>Shop or sell once per act, unless an early upgrade shows up. Use a regex in the shop search.</li>
-  <li><b>Currency.</b>Use 1–2 Regals per act on bases with good modifier levels. Save Exalts. Keep Artificer's Orbs, runes and whetstones for your weapon at the end of Act 4.</li>
-  <li><b>Few weapon upgrades is normal.</b>Finishing an act without a weapon upgrade happens. The next real gear step is Tier 1 maps.</li>
-  <li><b>Hotkeys.</b>Hold Ctrl on the passive tree to place points without confirming. Bind Quick Assign (no default key) for attribute nodes. Ctrl+Shift+click on the hotbar puts a skill on weapon swap.</li>
-  <li><b>Leveling Ascendancy.</b>Pick one with flat damage and defence, such as Infernalist (Demon Form), Smith of Kitava or Mercenary (Sorcery Ward).</li>
-  <li><b>Loot filter.</b>Use a leveling filter that strongly highlights good bases.</li>
+  <li data-t="r1"><b>Play with urgency.</b>Spend as little time in town as you can. Aim for a campaign of about 5 hours.</li>
+  <li data-t="r2"><b>Kill blue packs, skip white ones.</b>Magic monsters give about 3.5× the XP. Only clear white packs if you are under-leveled.</li>
+  <li data-t="r3"><b>Watch your level.</b>Stay no more than 3 levels under the area level, plus 1 for every 16 character levels. If you fall further behind, farm a little.</li>
+  <li data-t="r4"><b>Weapons from the Red Vale.</b>The weapon racks there drop a tier 2 martial weapon, which is faster than farming for one.</li>
+  <li data-t="r5"><b>Fewer shop trips.</b>Shop or sell once per act, unless an early upgrade shows up. Use a regex in the shop search.</li>
+  <li data-t="r6"><b>Currency.</b>Use 1–2 Regals per act on bases with good modifier levels. Save Exalts. Keep Artificer's Orbs, runes and whetstones for your weapon at the end of Act 4.</li>
+  <li data-t="r7"><b>Few weapon upgrades is normal.</b>Finishing an act without a weapon upgrade happens. The next real gear step is Tier 1 maps.</li>
+  <li data-t="r8"><b>Hotkeys.</b>Hold Ctrl on the passive tree to place points without confirming. Bind Quick Assign (no default key) for attribute nodes. Ctrl+Shift+click on the hotbar puts a skill on weapon swap.</li>
+  <li data-t="r9"><b>Leveling Ascendancy.</b>Pick one with flat damage and defence, such as Infernalist (Demon Form), Smith of Kitava or Mercenary (Sorcery Ward).</li>
+  <li data-t="r10"><b>Loot filter.</b>Use a leveling filter that strongly highlights good bases.</li>
  </ul>
 </div></section>
 
 <section class="band ref"><div class="wrap">
- <h2>Area levels along the route</h2>
+ <h2 data-t="h_chart">Area levels along the route</h2>
  <div class="fig"><svg id="route" role="img" aria-label="Route chart: zones in order against area level"></svg></div>
- <p class="figcap">Each dot is a zone at its area level (read from the game's log for 0.5). Red dots give a permanent reward, faded dots are done, and the ringed dot is your current step.</p>
+ <p class="figcap" data-t="cap_chart">Each dot is a zone at its area level (read from the game's log for 0.5). Red dots give a permanent reward, faded dots are done, and the ringed dot is your current step.</p>
 </div></section>
 
 <section class="band ref"><div class="wrap cols">
  <div>
-  <h2>How to find anything in any zone</h2>
+  <h2 data-t="h_nav">How to find anything in any zone</h2>
   <ol>
-   <li><b>Check the World Map first.</b> The direction of the next zone tells you which side of this zone the exit is on.</li>
-   <li><b>Follow the edge.</b> Exits, checkpoints and most objectives are along the outer wall or in corners.</li>
-   <li><b>Take the Waypoint side</b> when a split gives no other clue.</li>
-   <li><b>Spiral inward</b> if the edge finds nothing.</li>
-   <li><b>Skip short dead ends.</b> The wide path is the real one.</li>
-   <li><b>Follow the trails.</b> Glowing roots, smoke, blood, locusts, caskets, rails, roads and chanting all lead to the objective.</li>
-   <li><b>Pairs are opposite.</b> When you find one of two objectives, the other is usually across the map.</li>
-   <li><b>A Checkpoint means the main path</b>, and there is usually one before a boss.</li>
-   <li><b>At a dead end, go back to the last split</b>, not to the start.</li>
-   <li><b>Movement skills skip gaps</b> such as broken floors and barricades.</li>
+   <li data-t="nv1"><b>Check the World Map first.</b> The direction of the next zone tells you which side of this zone the exit is on.</li>
+   <li data-t="nv2"><b>Follow the edge.</b> Exits, checkpoints and most objectives are along the outer wall or in corners.</li>
+   <li data-t="nv3"><b>Take the Waypoint side</b> when a split gives no other clue.</li>
+   <li data-t="nv4"><b>Spiral inward</b> if the edge finds nothing.</li>
+   <li data-t="nv5"><b>Skip short dead ends.</b> The wide path is the real one.</li>
+   <li data-t="nv6"><b>Follow the trails.</b> Glowing roots, smoke, blood, locusts, caskets, rails, roads and chanting all lead to the objective.</li>
+   <li data-t="nv7"><b>Pairs are opposite.</b> When you find one of two objectives, the other is usually across the map.</li>
+   <li data-t="nv8"><b>A Checkpoint means the main path</b>, and there is usually one before a boss.</li>
+   <li data-t="nv9"><b>At a dead end, go back to the last split</b>, not to the start.</li>
+   <li data-t="nv10"><b>Movement skills skip gaps</b> such as broken floors and barricades.</li>
   </ol>
  </div>
  <aside class="side">
-  <h3>Level targets</h3>
+  <h3 data-t="h_lvl">Level targets</h3>
   <dl class="lv">
-   <dt>Count Geonor (end of Act 1)</dt><dd>14</dd>
+   <dt data-t="lt1">Count Geonor (end of Act 1)</dt><dd>14</dd>
    <dt>Trial of the Sekhemas</dt><dd>28</dd>
-   <dt>Jamanra (end of Act 2)</dt><dd>29</dd>
-   <dt>Entering Act 3</dt><dd>30</dd>
-   <dt>Doryani (end of Act 3)</dt><dd>~42</dd>
-   <dt>Tavakai (end of Act 4)</dt><dd>~52</dd>
+   <dt data-t="lt3">Jamanra (end of Act 2)</dt><dd>29</dd>
+   <dt data-t="lt4">Entering Act 3</dt><dd>30</dd>
+   <dt data-t="lt5">Doryani (end of Act 3)</dt><dd>~42</dd>
+   <dt data-t="lt6">Tavakai (end of Act 4)</dt><dd>~52</dd>
   </dl>
  </aside>
 </div></section>
 
 <section class="band ref"><div class="wrap">
- <h2>Permanent rewards</h2>
- <p class="figcap" style="margin:-4px 0 14px">A reward is crossed out once you mark its zone done. After Act 3 you should have +60 Spirit and +10% Cold, Lightning and Fire Resistance.</p>
+ <h2 data-t="h_perm">Permanent rewards</h2>
+ <p class="figcap" style="margin:-4px 0 14px" data-t="cap_perm">A reward is crossed out once you mark its zone done. After Act 3 you should have +60 Spirit and +10% Cold, Lightning and Fire Resistance.</p>
  <div class="rewards" id="rlist"></div>
 </div></section>
 
 <section class="band ref"><div class="wrap">
- <h2>Reward tables</h2>
- <p class="figcap" style="margin:-4px 0 14px">Each zone card shows the same rewards under "Other rewards". Act 1 is from the Mobalytics speed guide.</p>
+ <h2 data-t="h_tab">Reward tables</h2>
+ <p class="figcap" style="margin:-4px 0 14px" data-t="cap_tab">Each zone card shows the same rewards under "Other rewards". Act 1 is from the Mobalytics speed guide.</p>
  <div id="rtables"></div>
 </div></section>
 
 <section class="band ref" id="interludes"><div class="wrap">
- <h2>Interludes: league mechanic rewards</h2>
- <p class="figcap" style="margin:-4px 0 14px">Early Access 0.5.5 only. Version 1.0 (11 Dec 2026) removes the Interludes. The rewards for Acts 1–4 are on each zone's card.</p>
+ <h2 data-t="h_int">Interludes: league mechanic rewards</h2>
+ <p class="figcap" style="margin:-4px 0 14px" data-t="cap_int">Early Access 0.5.5 only. Version 1.0 (11 Dec 2026) removes the Interludes. The rewards for Acts 1–4 are on each zone's card.</p>
  <div class="itab">
   <table><caption>Interlude 1</caption><tbody>
    <tr><td>Scorched Farmlands</td><td>Uncut Support Gem (Level 4)</td></tr>
@@ -340,24 +343,24 @@ footer ul{columns:2 260px;padding-left:1.1em;margin:8px 0 0}
    <tr><td>Qimah Reservoir</td><td>Greater Orb of Transmutation</td></tr>
   </tbody></table>
   <table><caption>Interlude 3</caption><tbody>
-   <tr><td>Ashen Forest</td><td>Rare Belt (unconfirmed)</td></tr>
+   <tr><td>Ashen Forest</td><td data-t="unc1">Rare Belt (unconfirmed)</td></tr>
    <tr><td>Kriar Village</td><td>Greater Rune</td></tr>
    <tr><td>Glacial Tarn</td><td>Greater Orb of Augmentation</td></tr>
    <tr><td>Howling Caves</td><td>Chaos Orb</td></tr>
    <tr><td>Kriar Peaks</td><td>Greater Orb of Transmutation</td></tr>
    <tr><td>Etched Ravine</td><td>Exalted Orb</td></tr>
-   <tr><td>The Cuachic Vault</td><td>Vaal Orb (unconfirmed)</td></tr>
+   <tr><td>The Cuachic Vault</td><td data-t="unc2">Vaal Orb (unconfirmed)</td></tr>
   </tbody></table>
  </div>
 </div></section>
 </main>
 
 <footer class="band"><div class="wrap">
- <p><b>Data:</b> route and speed tips from the domistae 0.5.5 guide, landmarks from the Odealo walkthroughs (each card's "Map &amp; pictures" link opens that zone's section there, with its layout map and screenshots), area levels from the game's own log. Layouts are random but follow patterns, so check the tips on your first run. Some speed tips are not yet confirmed by their author. In Act 4 you can sail to the islands in any order; this page uses domistae's order. Acts 5–6 (version 1.0, out 11 Dec 2026) aren't written yet. Your progress is saved in this browser only. <b>Auto-track</b> only reads the game's Client.txt on your own computer. Nothing is sent anywhere.</p>
+ <p data-t="foot"><b>Data:</b> route and speed tips from the domistae 0.5.5 guide, landmarks from the Odealo walkthroughs (each card's "Map &amp; pictures" link opens that zone's section there, with its layout map and screenshots), area levels from the game's own log. Layouts are random but follow patterns, so check the tips on your first run. Some speed tips are not yet confirmed by their author. In Act 4 you can sail to the islands in any order; this page uses domistae's order. Acts 5–6 (version 1.0, out 11 Dec 2026) aren't written yet. Your progress is saved in this browser only. <b>Auto-track</b> only reads the game's Client.txt on your own computer. Nothing is sent anywhere.</p>
  <ul>
   <li><a href="https://domistae.github.io/poe2-leveling/poe2_leveling_guide.html">domistae 0.5.5 leveling guide</a> (<a href="https://domistae.github.io/poe2-leveling/poe2_act1_guide.html">Act 1</a>, <a href="https://domistae.github.io/poe2-leveling/poe2_act2_guide.html">2</a>, <a href="https://domistae.github.io/poe2-leveling/poe2_act3_guide.html">3</a>, <a href="https://domistae.github.io/poe2-leveling/poe2_act4_guide.html">4</a>)</li>
   <li><a href="https://odealo.com/articles/path-of-exile-2-campaign-guide-act-1-walkthrough">Odealo Act 1</a>, <a href="https://odealo.com/articles/path-of-exile-2-campaign-guide-act-2-walkthrough">Act 2</a>, <a href="https://odealo.com/articles/path-of-exile-2-campaign-guide-act-3-walkthrough">Act 3</a>, <a href="https://odealo.com/articles/path-of-exile-2-campaign-guide-act-4-walkthrough">Act 4</a></li>
-  <li><a href="https://mobalytics.gg/poe-2/guides/campaign-layout-act-1">Mobalytics campaign layout guides</a> (Act 1 speed tips and reward tables)</li>
+  <li><a href="https://mobalytics.gg/poe-2/guides/campaign-layout-act-1">Mobalytics campaign layout guides</a> (<span data-t="ft_mob">Act 1 speed tips and reward tables</span>)</li>
   <li><a href="https://pathofexile.gg/path-of-exile-2-patch-1-0-0-guide-summary">pathofexile.gg 1.0 summary</a></li>
  </ul>
 </div></footer>
@@ -771,6 +774,348 @@ const LEAGUE={
 3:{"Sandswept Marsh":"Uncut Support Gem (Level 3)","Jungle Ruins":"Orb of Alchemy","The Venom Crypts":"Magic Ring","Infested Barrens":"Exalted Orb","The Azak Bog":"Rune","Chimeral Wetlands":"Uncut Skill Gem (Level 9)","Jiquani's Machinarium":"Artificer's Orb","Jiquani's Sanctum":"Exalted Orb","The Matlan Waterways":"Uncut Spirit Gem (Level 10)","The Drowned City":"Uncut Support Gem (Level 3)","The Molten Vault":"Unique","Apex of Filth":"Vaal Orb","Temple of Kopec":"Uncut Spirit Gem (Level 11)","Utzaal":"Random Jewel (chance for Time-Lost)","Aggorat":"Uncut Skill Gem (Level 11)","The Black Chambers":"Vaal Orb"},
 4:{"Kedge Bay":"Exalted Orb","Journey's End":"Orb of Alchemy","Isle of Kin":"Gemcutter's Prism","Volcanic Warrens":"Uncut Support Gem (Level 4)","Whakapanu Island":"Artificer's Orb","Singing Caverns":"Magic Charm","Abandoned Prison":"Exalted Orb","Solitary Confinement":"Rune","Shrike Island":"Uncut Support Gem (Level 4)","Eye of Hinekora":"Chaos Orb","Halls of the Dead":"None","Arastas":"Uncut Skill Gem (Level 12)","The Excavation":"Rare Amulet","Ngakanu":"Greater Jeweller's Orb","Heart of the Tribe":"Uncut Spirit Gem (Level 12)"}};
 
+/* Hungarian localization. Names of items, zones and bosses stay in English (so the colour-coding finds them);
+   a Hungarian ending is attached with a hyphen (Kingsmarch-ba). Missing entries fall back to English.
+   HU.ui: strings built by the script, keyed by their English text ({x} = filled in).
+   HU.st: static page text, by data-t key. HU.at: attributes [selector, attribute, Hungarian].
+   HU.acts: act notes. HU.z: zone card fields by step id (same fields as ACTS). */
+const HU={
+ui:{"Now":"Most","Next":"Következő","Then":"Utána","· click to complete":"· kattints, ha kész","Click the card to complete this step":"Kattints a kártyára, ha kész ezzel a lépéssel",
+ "Act {a} · {i}/{n} · area lvl {lv}":"Act {a} · {i}/{n} · zónaszint {lv}","{z}, then sail to {nx}":"{z}, utána hajózz ide: {nx}",
+ "Objective":"Feladat","Find it":"Merre","Speed tip":"Gyors tipp","Other rewards ({n})":"Egyéb jutalmak ({n})","Optional":"Opcionális"," (at {w})":" (itt: {w})",
+ "League reward:":"Liga jutalom:","League reward: none here":"Liga jutalom: itt nincs",
+ "Map &amp; pictures ↗":"Térkép és képek ↗","Layout map and landmark pictures for this zone (Odealo walkthrough, opens in a new tab)":"A zóna elrendezéstérképe és képei a tájékozódási pontokról (Odealo végigjátszás, új lapon nyílik)",
+ "Acts 1–4 cleared":"Act 1–4 kész","Acts 5 and 6 arrive with version 1.0 (11 Dec 2026) and aren't in this guide yet. Check the reward list below for anything you missed.":"Az Act 5 és 6 az 1.0-s verzióval jön (2026. dec. 11.), és még nincs benne ebben a guide-ban. Nézd meg lent a jutalomlistát, hátha kihagytál valamit.",
+ "Now: <b>Act {a} · {z}</b> · area level {lv}":"Most: <b>Act {a} · {z}</b> · zónaszint {lv}","<b>Campaign route complete</b>":"<b>A kampány útvonala kész</b>",
+ "{d} of {t} zones done":"{d} / {t} zóna kész","{d} of {t} permanent rewards":"{d} / {t} végleges jutalom",
+ "{n} · area {lv}":"{n} · zónaszint {lv}","zones in order →":"zónák sorrendben →","Town: ":"Város: ",
+ "Permanent bonuses":"Végleges bónuszok","Other rewards":"Egyéb jutalmak","Bonus":"Bónusz","Source":"Forrás","Zone":"Zóna","Reward":"Jutalom",
+ "Return Una's Lute to Una":"Una's Lute visszaadása Una-nak","Return Renly's Tools":"Renly's Tools visszaadása",
+ "* Kabala and the Lost City drop a different gem level depending on zone order. Keth or the Lost City as your first zone after the caravan gives a level 6 Skill / Spirit Gem. As your 2nd or 3rd zone it gives level 7.":"* Kabala és a Lost City a zónasorrendtől függően más szintű gemet dob. Ha Keth vagy a Lost City az első zónád a karaván után, level 6 Skill / Spirit Gemet ad. Ha a 2. vagy 3. zónád, level 7-et."},
+st:{h1:"PoE2 leveling útvonal",st1:"1 lépés",det:"Részletes",cmp:"Tömör",hlg:"Liga elrejtése",hsp:"Tippek elrejtése",clr:"Pipák törlése",clrd:"Minden pipa törölve.",undo:"Vissza",
+ ga:"Zónák követése ↗",gas:"Töltsd le az ingyenes Windows appot: olvassa a játék logját, és magától lépteti az útvonalat minden zónaváltáskor.",
+ lp:"■ Helyek",li:"■ Küldetéstárgyak",le:"■ Ellenségek",lsk:"■ Skill gemek",lsu:"■ Support gemek",ulx:"Utolsó vissza",
+ h_rules:"Speedrun szabályok",
+ r1:"<b>Játssz sietve.</b>Tölts a lehető legkevesebb időt a városban. A cél egy kb. 5 órás kampány.",
+ r2:"<b>Öld meg a kék csapatokat, a fehéreket hagyd ki.</b>A magic szörnyek kb. 3,5× annyi XP-t adnak. Fehér csapatokat csak akkor írts, ha alulszintezett vagy.",
+ r3:"<b>Figyeld a szinted.</b>Legfeljebb 3 szinttel legyél a zónaszint alatt, plusz 1-gyel minden 16 karakterszint után. Ha jobban lemaradsz, farmolj egy kicsit.",
+ r4:"<b>Fegyver a Red Vale-ből.</b>Az ottani fegyverállványok tier 2 martial fegyvert dobnak, ez gyorsabb, mint farmolni egyet.",
+ r5:"<b>Kevesebb boltlátogatás.</b>Vásárolj vagy adj el actenként egyszer, hacsak nem jön korán egy fejlesztés. Használj regexet a bolti keresőben.",
+ r6:"<b>Currency.</b>Actenként 1–2 Regalt használj jó mod-szintű alapokra. Az Exaltokat tedd félre. Az Artificer's Orbokat, rúnákat és whetstone-okat tartsd meg a fegyveredhez az Act 4 végére.",
+ r7:"<b>Kevés fegyverfejlesztés normális.</b>Előfordul, hogy egy act fegyverfejlesztés nélkül telik el. A következő igazi felszerelésugrás a Tier 1 mapek.",
+ r8:"<b>Gyorsbillentyűk.</b>Tartsd lenyomva a Ctrl-t a passzív fán, hogy megerősítés nélkül tegyél le pontot. Köss gombot a Quick Assign-ra (alapból nincs) az attribútum node-okhoz. Ctrl+Shift+kattintás a hotbaron fegyverváltásra teszi a skillt.",
+ r9:"<b>Leveling Ascendancy.</b>Válassz flat sebzést és védelmet adót, például Infernalist (Demon Form), Smith of Kitava vagy Mercenary (Sorcery Ward).",
+ r10:"<b>Loot filter.</b>Használj leveling filtert, ami erősen kiemeli a jó alapokat.",
+ h_chart:"Zónaszintek az útvonal mentén",
+ cap_chart:"Minden pont egy zóna a zónaszintjén (a játék 0.5-ös logjából). A piros pontok végleges jutalmat adnak, a halvány pontok készek, a bekarikázott pont az aktuális lépésed.",
+ h_nav:"Hogyan találj meg bármit bármelyik zónában",
+ nv1:"<b>Előbb nézd meg a World Map-et.</b> A következő zóna iránya megmondja, a zóna melyik oldalán van a kijárat.",
+ nv2:"<b>Kövesd a szélét.</b> A kijáratok, a Checkpointok és a legtöbb feladat a külső fal mentén vagy sarkokban van.",
+ nv3:"<b>Válaszd a Waypoint felőli oldalt</b>, ha egy elágazásnál nincs más jel.",
+ nv4:"<b>Haladj csigavonalban befelé</b>, ha a szélen nincs semmi.",
+ nv5:"<b>Hagyd ki a rövid zsákutcákat.</b> A széles út az igazi.",
+ nv6:"<b>Kövesd a nyomokat.</b> Világító gyökerek, füst, vér, sáskák, koporsók, sínek, utak és kántálás mind a feladathoz vezetnek.",
+ nv7:"<b>A párok szemben vannak.</b> Ha két feladatból megtalálod az egyiket, a másik általában a térkép túloldalán van.",
+ nv8:"<b>A Checkpoint a főutat jelzi</b>, és boss előtt általában van egy.",
+ nv9:"<b>Zsákutcánál menj vissza az utolsó elágazáshoz</b>, ne a kezdéshez.",
+ nv10:"<b>A mozgásképességek átugranak a réseken</b>, például törött padlón és barikádokon.",
+ h_lvl:"Célszintek",lt1:"Count Geonor (Act 1 vége)",lt3:"Jamanra (Act 2 vége)",lt4:"Belépés az Act 3-ba",lt5:"Doryani (Act 3 vége)",lt6:"Tavakai (Act 4 vége)",
+ h_perm:"Végleges jutalmak",cap_perm:"Egy jutalom áthúzódik, amint késznek jelölöd a zónáját. Az Act 3 után +60 Spiritnek és +10% hideg-, villám- és tűzellenállásnak kell lennie.",
+ h_tab:"Jutalomtáblázatok",cap_tab:"Minden zónakártya ugyanezeket a jutalmakat mutatja az „Egyéb jutalmak” alatt. Az Act 1 a Mobalytics speed guide-ból van.",
+ h_int:"Interlude-ok: liga mechanika jutalmak",cap_int:"Csak az Early Access 0.5.5-ben. Az 1.0-s verzió (2026. dec. 11.) eltávolítja az Interlude-okat. Az Act 1–4 jutalmai az egyes zónák kártyáin vannak.",
+ unc1:"Rare Belt (nem megerősített)",unc2:"Vaal Orb (nem megerősített)",
+ foot:"<b>Adatok:</b> az útvonal és a gyors tippek a domistae 0.5.5 guide-ból, a tájékozódási pontok az Odealo végigjátszásokból (minden kártya „Térkép és képek” linkje az adott zóna részét nyitja meg ott, elrendezéstérképpel és képernyőképekkel), a zónaszintek a játék saját logjából. Az elrendezések véletlenszerűek, de mintákat követnek, ezért az első futásodon ellenőrizd a tippeket. Néhány gyors tippet a szerzője még nem erősített meg. Az Act 4-ben bármilyen sorrendben hajózhatsz a szigetekre; ez az oldal domistae sorrendjét használja. Az Act 5–6 (1.0-s verzió, megjelent 2026. dec. 11-én) még nincs megírva. A haladásod csak ebben a böngészőben van elmentve. Az <b>automatikus követés</b> csak a játék Client.txt fájlját olvassa a saját gépeden. Semmi nem kerül elküldésre.",
+ ft_mob:"Act 1 gyors tippek és jutalomtáblázatok"},
+at:[["[data-short='1']","title","Rövid szöveg, szorosabb elrendezés"],["#undo","title","Hozd vissza az utoljára befejezett lépést"],
+ [".getapp .btn","title","Töltsd le az ingyenes Windows appot (a GitHub új lapon nyílik)"],["#route","aria-label","Útvonal diagram: a zónák sorrendben, zónaszint szerint"]],
+acts:{2:{note:"Útvonal: a Mastodon Badlands-et és a Bone Pits-et Keth előtt csináld meg. Így Kabala és a Lost City level 7 gemet dob level 6 helyett, ami nagy erőlöket.",ns:"Badlands és Bone Pits Keth előtt: level 7 gemek."},
+ 3:{note:"Ez a 0.5-ös zónasorrend. Ha a játék listája eltér, a játékot kövesd.",ns:"0.5-ös sorrend. Ha a játék eltér, azt kövesd."},
+ 4:{note:"Gyűjts 4 Torn Map Piece-t a Plunder's Point-hoz. A szigetekre bármilyen sorrendben hajózhatsz; ez a gyors sorrend.",ns:"Szerezz 4 map piece-t. Szigetek bármilyen sorrendben."}},
+z:{
+"a1-the-riverbank":{d:["Vedd fel a fegyvered és a skill gemet.","Öld meg: The Bloated Miller.","Menj be mögötte a Clearfell Encampment-be, és beszélj Renly-vel egy skill gemért."],
+ s:["Öld meg: Miller","Renly a városban: skill gem"],f:"Egyenes út. Csak fuss előre.",fs:"Egyenes út.",
+ t:"<b>Fuss el minden szörny mellett</b> a Miller-ig. Nagyot üt a csapása, úgyhogy tartsd fent az életed.",ts:"Hagyd ki a szörnyeket. Vigyázz a csapására.",
+ x:"Renly árul egy talizmánt (farkas forma + kitérő gurulás fegyverváltáskor). Csak a harcok közti gyorsabb mozgáshoz jó. Hagyd ki, hacsak nem szeretsz két fegyverszettel játszani.",
+ loot:["Level 1 Skill Gem: Renly, a Miller megölése után @ Clearfell Encampment"]},
+"a1-clearfell":{rw:"+10% hidegellenállás (Beira)",
+ d:["Vedd fel a skill gemet a tábortűznél.","Keresd meg a Frostblood Ritual-t, és öld meg: Beira of the Rotten Pack. Vedd fel a Head of the Winter Wolf-ot.","Gyógyítsd meg a Hooded One-t (1.0-ban ez indítja a Forge küldetést)."],
+ s:["Tábortűz: skill gem","Öld meg: Beira (hideg res)","Gyógyítsd meg a Hooded One-t"],
+ f:"Nézd meg a World Map-en, melyik oldalon van a Grelwood, és kövesd azt a falat. <strong>Narancs tűzfény</strong> jelzi a tábort és a kijáratot. Beira északon van, a Frostblood Ritual-nál. A Mud Burrow közvetlenül egy Waypoint mellett van, az utána jövő híd a Grelwood-ba vezet.",
+ fs:"Fal a Grelwood felé. Beira: észak. Tűzfény = tábor és kijárat.",
+ t:"<b>Hagyd ki a Mud Burrow-t</b> a tiszta sebességért (level 2 skill gemet, Renly-től support gemet és aranyat ad). Beira farkasokat hív, ne hagyd, hogy körbevegyenek.",ts:"Hagyd ki a Mud Burrow-t. Figyelj Beira farkasaira.",
+ x:"Abandoned Stash: ingyen gem.",
+ loot:["Level 1 Skill Gem: Campsite","Level 2 Skill Gem: The Devourer @ The Mud Burrow","Uncut Support Gem: Renly, a Devourer megölése után @ Clearfell Encampment"]},
+"a1-the-grelwood":{d:["Érd el a Tree of Souls-t, és beszélj Una-val.","Vedd fel a Grim Tangle és a Red Vale Waypointját."],
+ s:["Tree of Souls: beszélj Una-val","Mindkét Waypoint"],
+ f:"<strong>Minden világító gyökér a Tree of Souls-hoz vezet.</strong> <strong>Menj felfelé a folyón</strong> a Red Vale-hez, ami a Brambleghast mellett van. A Tree a Grim Tangle-lel ellentétes oldalon van.",
+ fs:"A gyökerek a Tree-hez vezetnek. Folyón felfelé a Red Vale.",
+ t:"<b>Areagne</b>: kattints a kunyhójában az üstre flaskokért, aztán öld meg kint az első biztos support gemedért. Ő a legnehezebb korai harc (egy frost bomb chilleli). <b>Hagyd ki a Brambleghast-ot</b>: túl sokáig tart megölni.",ts:"Öld meg Areagne-t (support gem). Hagyd ki a Brambleghast-ot."},
+"a1-the-red-vale":{d:["Aktiváld a 3 Obelisks of Rust-ot. Az első kettő Ezomyte csapatokat hív, a harmadik a Rust King-et.","Öld meg a Rust King-et, aztán portálozz a városba."],
+ s:["3 obeliszk","Öld meg: Rust King","Portál a városba"],
+ f:"Kb. 8 lehetséges elrendezés. Előbb a külső szélt nézd meg, aztán haladj csigavonalban befelé.",fs:"Előbb a szél, aztán csigavonalban befelé.",
+ t:"<b>Nyiss ki minden fegyverállványt (Refined Arms láda).</b> Együtt minden martial fegyvertípusból dobnak egyet, így mindig lesz fejlesztés az osztályodnak. Castereknek és minionoknak nem hasznos.",ts:"Nyisd ki az összes fegyverállványt (nem castereknek)."},
+"a1-town-clearfell-encampment":{d:["Vedd át a Runed Spikes-ot Renly-től.","Identifikáld a rare tárgyakat, és add el, ami nem kell.","Menj a Tree of Souls-hoz (Grelwood), tedd a tüskéket a 3 pecsétbe, hogy kiszabadítsd a Hooded One-t, és beszélj Una-val."],
+ s:["Runed Spikes Renly-től","Eladás","Tree of Souls: 3 pecsét"],
+ t:"<b>Ne identifikálj magic tárgyakat</b>, amiket nem használsz: a Scroll of Wisdom többe kerül, mint amennyiért eladhatod őket. <b>Boltok:</b> mindenki nézze meg Renly-nél a mozgássebességes csizmát. Támadó buildek: Renly fegyverei és added damage-es kesztyűi. Caster és minion: Una fegyverei.",ts:"Ne identifikálj magic tárgyat. Renly: gyors csizma."},
+"a1-the-grim-tangle":{d:["Una segítségével tüntesd el a gyökereket.","Menj tovább a Cemetery-be."],
+ s:["Una eltünteti a gyökereket","Tovább a Cemetery-be"],
+ f:"<strong>Kövesd a koporsókat a Cemetery-ig.</strong> A gombaösvény a Rotten Druid-hoz vezet (opcionális).",fs:"A koporsók a Cemetery-hez vezetnek.",
+ t:"<b>Állj a Checkpointnál, amíg Una énekel</b>: átsétálhatsz a gyökereken, mielőtt befejezi. A Rotten Druid gyakran kiesik az utadból; csak akkor menj, ha kell a support gemje.",ts:"Sétálj át a gyökereken, amíg Una énekel."},
+"a1-cemetery-of-the-eternals":{d:["Keresd meg mindkét dungeont (Mausoleum és Tomb), és tisztítsd ki őket a 2 Memorial Gate kulcsért."],
+ s:["2 dungeon = 2 kulcs"],
+ f:"Körözz a Waypointtól kifelé, kicsit beljebb a faltól. <strong>Az egyik dungeon gyakran közös falon van a Memorial Gate-tel.</strong>",fs:"Körözz a Waypointtól, kicsit beljebb a faltól.",
+ t:"<b>Előbb a Mausoleum (Draven)</b>, teleport vissza, aztán a Tomb (Asinia).",ts:"Előbb a Mausoleum.",
+ x:"Sarcophagus a Checkpoint közelében (Iron vagy Lazuli Ring): csak akkor keresd, ha támadó buildet játszol, és kell még egy Iron Ring.",
+ loot:["Iron Ring vagy Lazuli Ring: Sarcophagus"]},
+"a1-mausoleum-of-the-praetor":{d:["Öld meg: Draven, the Eternal Praetor (kulcs)."],s:["Öld meg: Draven (kulcs)"],
+ f:"Kb. 6×7 csempés rács. <strong>Menj átlósan a középső, kerek Wheel csempéhez</strong>, aztán tovább a szemközti sarokba. Draven arénájának <strong>bordázott széle</strong> van.",fs:"Átlósan a középső Wheelhez, aztán a túlsó sarok.",
+ t:"Lépj ki, és lépj be újra a Cemetery-be a Tomb előtt, hogy Asinia dropjai a magasabb zónaszintet kapják.",ts:"Lépj be újra a Cemetery-be a Tomb előtt.",
+ x:"Forgotten Riches: húzd meg a rejtett kart (egy oszlopkapcsoló világít fel a közeledben). A láda egy level 1 Uncut Support Gemet ad, plusz aranyat és lootot.",
+ loot:["Uncut Support Gem (Level 1): Forgotten Riches láda (rejtett kar)"]},
+"a1-tomb-of-the-consort":{d:["Öld meg: Asinia, the Praetor's Consort (a másik kulcs)."],s:["Öld meg: Asinia (kulcs)"],
+ f:"Nézd meg a kezdőszoba melletti beugrót, és kövesd a szélét. Általában mélyebben van, a felső rész felé.",fs:"Beugró a kezdésnél, aztán mélyre és fel.",
+ t:"<b>A support gem egy rare ládában van (Haunted Treasure). Előbb öld meg az őrző szellemet.</b> Ha kinyitod és meghalsz, a gem elveszik.",ts:"Öld meg a szellemet a rare láda előtt.",
+ loot:["Uncut Support Gem (Level 1): rare láda (Haunted Treasure)"]},
+"a1-cemetery-of-the-eternals-lachlann":{d:["Nyisd ki a Memorial Gate-et a 2 kulccsal, és öld meg: Lachlann."],s:["Memorial Gate: öld meg Lachlann-t"],
+ f:"<strong>A Memorial Gate gyakran közös falon van az egyik dungeonnel.</strong>",fs:"A kapu egy dungeon mellett van.",
+ t:"<b>Csak akkor vedd fel a küldetéstárgyat Lachlann-tól, ha respec kell</b>, hagyd a földön.",ts:"Küldetéstárgyat csak respechez vedd fel.",
+ x:"Még nincs Iron Ringed? A Checkpoint melletti sarcophagus Iron vagy Lazuli Ringet ad. Csak olyan támadó buildeknek éri meg, amiknek kell még egy Iron Ring."},
+"a1-hunting-grounds":{rw:"2 passzív skillpont (The Crowbell)",d:["Öld meg: The Crowbell.","Csináld meg a Dryadic Ritual-t, és öld meg a Dryad-ot."],
+ s:["Öld meg: Crowbell","Ritual + Dryad"],
+ f:"<strong>Kövess egy falat.</strong> <strong>A vérnyomok a Crowbell-hez vezetnek.</strong> <strong>A ritual sáskanyomot húz Freythorn-ig.</strong> Útjelző tábla mutatja az irányt: előbb a Farmlands, aztán a Village.",fs:"Vér a Crowbell-hez. Sáskák Freythorn-hoz.",
+ t:"Csináld meg a ritualt: support gemet ad, és megmutatja az utat. A Crowbell csapásai egy ütéssel megölhetnek. Alacsony életnél elfut.",ts:"Csináld meg a ritualt. Kerüld a csapásokat.",
+ x:"Delwyn csak a wisp mechanikát indítja. Hagyd ki."},
+"a1-freythorn":{d:["Csináld meg a 3 kis ritualt, aztán a nagyot, és öld meg: The King in the Mists.","A városban vedd át a Sapphire Charm-ot Finn-től.","Menj vissza a Hunting Grounds-ra, és menj ki a Farmlands kijáraton."],
+ s:["3 ritual + a nagy","Öld meg: King in the Mists","Finn: Sapphire Charm"],
+ f:"<strong>Bármelyik kész ritualból füstcsík mutat a többihez.</strong> Nem kell az egész zónát átkutatni.",fs:"A kész ritual füstje mutatja a következőt.",
+ t:"Boss: a piros ritualban állj egy helyben, a lilában mozogj folyamatosan. Ez nyitja meg a Spirit Gemeket. Tartsd meg a Sapphire Charm-ot Geonor-hoz.",ts:"Piros: állj. Lila: mozogj.",
+ x:"Ominous Altars: tisztítsd meg őket egy újabb charmért Finn-től."},
+"a1-ogham-farmlands":{rw:"2 passzív skillpont (Una's Lute)",d:["Vedd fel az Una's Lute-ot az Una's Home-ban. Add oda Una-nak, amikor legközelebb a városban vagy.","Öld meg: Vargir, the Feral Mutt a Crop Circle-nél."],
+ s:["Una's Lute (Una's Home)","Öld meg: Vargir (Crop Circle)"],
+ f:"<strong>Kövesd a főutat</strong> egy elakadt szekérig (10-ből 9-szer ott van; ha nincs, az út egyenesen az Una's Home-hoz visz). <strong>Az Una's Home közvetlenül utána van, a Checkpoint közelében.</strong> A Crop Circle el van rejtve a terményben.",fs:"Főút, szekér, aztán Una's Home.",
+ t:"<b>Pounce-olj át a szekéren</b>, ha van egy fölös level 3 skill gemed, egy talizmánod és 9 Strength és Intelligence. Különben kerüld meg.",ts:"Pounce-olj át a szekéren, ha tudsz."},
+"a1-ogham-village":{d:["Vedd fel a Renly's Tools-t (Salvage Bench), és nyisd ki a ládát a kovácsházban.","Portálozz a városba The Executioner előtt.","Gyere vissza, öld meg The Executioner-t, szabadítsd ki Leitis-t, és beszélj vele."],
+ s:["Renly's Tools + láda","Városi kör","Öld meg: Executioner"],
+ f:"<strong>Kőút vezet egyenesen a kovácsházhoz.</strong> Az Executioner elleni harc főleg északon van.",fs:"Kőút a kovácsházhoz.",
+ t:"<b>A városban:</b> cseréld el a Blank Rune-t Renly-nél egy <b>Lesser Storm Rune</b>-ra (legjobb fegyversebzés). Vedd meg a legjobb fegyvert, amit tudsz (a boltok level 10–11-nél frissülnek), adj hozzá socketet az Artificer's Orb-bal, és tedd bele a rúnát. Vegyél <b>Greater Life Flask</b>-ot Una-tól, ha van neki.",ts:"Város: Storm Rune, fegyver, socket, flask.",
+ x:"A Tools csak az első karakterednél számít.",
+ loot:["Artificer's Orb + Blank Rune: láda a kovácsházban","Lesser Rune (választható): Renly (Blank Rune cseréje) @ Clearfell Encampment"]},
+"a1-the-manor-ramparts":{d:["Érd el az Ogham Manor-t."],s:["Tovább az Ogham Manor-ba"],
+ f:"U alak. <strong>Kövesd a belső falat az első Checkpoint mögött.</strong> Ahol az út kettéválik az épületek körül, a rövidebb oldalt válaszd. Az akasztófa a Checkpoint közelében van.",fs:"Belső fal a Checkpointtól.",
+ t:"<b>A Manor előtt</b> legyen level 10-es flaskod és level 11-es páncélod. Vedd fel a support gemet az akasztott embertől az akasztófánál.",ts:"Akasztófa gem. Level 10 flask, level 11 páncél."},
+"a1-ogham-manor":{rw:"+20 élet (Candlemass)",d:["Öld meg: Candlemass, the Living Rite.","Menj le a lifttel, és öld meg: Count Geonor.","A városban vedd át a level 5 gemet Leitis-től, és beszélj a Hooded One-nal."],
+ s:["Öld meg: Candlemass","Öld meg: Geonor","Leitis gem, Hooded One"],
+ f:"<strong>Minden emelet ellentétes irányba megy, mint a fölötte lévő</strong>, úgyhogy jegyezd meg, merre mentél át a folyosón. Az 1. emeleten a lépcső egy íves falú szobában van.",fs:"Minden emelet a másik irányba megy.",
+ t:"<b>Candlemass:</b> figyelj a vágására és a tűzrobbanására. <b>Geonor:</b> legyél level 14. Fél életnél hagyd abba a támadást, és várd meg az utolsó formáját. Használd a <b>Sapphire Charm</b>-ot a hideg sugarai ellen, vagy blokkold őket Raise Shielddel. A 2. fázis elején egy frost bomb chilleli.",ts:"Legyél level 14. Sapphire Charm a hideg sugarak ellen.",
+ x:"Candlemass egy két ellenállásos övet dob.",
+ loot:["Level 5 Skill Gem: Leitis, az Executioner után @ Clearfell Encampment"]},
+"a2-vastiri-outskirts":{d:["Öld meg: Rathbreaker.","Beszélj Zarka-val egy skill gemért és az Ardura Caravan-ért.","A karavánban beszélj kétszer Asala-val, és vidd a sivatagi térképet a Mawdun Quarry-hoz."],
+ s:["Öld meg: Rathbreaker","Zarka: skill gem","Asala kétszer, aztán a Quarry"],
+ f:"Maradj a Waypoint oldalán. Keress egy <strong>keskeny kanyont lekerekített sarokkal</strong>. <strong>A földön lévő lándzsák a bosshoz mutatnak.</strong> A Raided Camp általában a Waypoint közelében van.",fs:"A lándzsák a bosshoz mutatnak.",
+ t:"<b>Város:</b> adj el, és nézd meg a boltokban az ékszereket. Amíg a karaván halad, nézd meg a fegyverárusnál a fegyvert, kesztyűt vagy csizmát. Tervezz fegyvert craftolni level 16-nál.",ts:"Nézz ékszert. Fegyvercraft 16-nál."},
+"a2-mawdun-quarry":{d:["Érd el a Mawdun Mine-t."],s:["Tovább a Mawdun Mine-ba"],
+ f:"Cikcakk. Minden nyílt területen <strong>menj a két legközelebbi faltól távolabbi sarokba</strong>. <strong>Csak akkor menj le hídon, ha előtte Checkpoint van.</strong> Hagyd ki a kis mellékterületekre vezető hidakat.",fs:"Cikcakk. Lefelé hídon csak Checkpoint után.",
+ t:"Nyisd ki a Faridun War Chest-et, ha elmész mellette, de ne keresd. Útközben szedd fel a whetstone-okat és az armour scrapeket.",ts:"War Chest csak ha útba esik."},
+"a2-mawdun-mine":{d:["Menj le a lifttel.","Öld meg: Rudja, the Dread Engineer a Munitions Bunker-ben a végén, és szabadítsd ki Risu-t.","Portálozz a karavánhoz, és beszélj Risu-val."],
+ s:["Öld meg Rudja-t, szabadítsd ki Risu-t","Karaván: beszélj Risu-val"],
+ f:"<strong>Minden elágazásnál arra fordulj, ahol a sínek összekapcsolódnak.</strong> Az összekötött sínek a főút, és kikerülik a zsákutcákat.",fs:"Kövesd az összekötött síneket.",
+ t:"<b>Lift skip:</b> amikor betölt a zóna, állítsd meg a játékot, és respawnolj a Checkpointnál, így alul érkezel. Rudja melee módja üt a legnagyobbat. <b>Város:</b> nézd meg Shambrin-nél a 15% mozgássebességes csizmát, sisakot, páncélt, kesztyűt, és fegyvert, ha még nem craftoltál.",ts:"Respawn a Checkpointnál = lift skip.",
+ x:"Essence: csak ha útba esik."},
+"a2-traitor-s-passage":{d:["Érd el a Halani Gates-et."],s:["Tovább a Halani Gates-hez"],
+ f:"Lépcső a <strong>Six Sisters szobrok</strong> között, aztán egy elágazás. <strong>A papírpecsétes út Balbala-hoz vezet.</strong> A másik út a kijárat. A rare láda egy zsákutcában van.",fs:"Papírpecsétek = Balbala. A másik út = kijárat.",
+ t:"<b>Hagyd ki Balbala-t</b> (sokat mozog). Inkább a Deshar-i keselyűktől szerezd meg a level 28 Barya-t. (A Mobalytics útvonal megöli a Barya-jáért. Mindkettő működik.)",ts:"Hagyd ki Balbala-t."},
+"a2-the-halani-gates":{d:["Hívd Asala-t az első kapunál.","Harcolj: Jamanra, the Risen King. Amikor elmegy, fuss a homok felé.","Amikor egy homokvihar megállít, és látod: „Return to the Caravan”, portálozz vissza, és beszélj Zarka-val."],
+ s:["Asala kinyitja a kapukat","Harc: Jamanra","Portál a homokviharnál, beszélj Zarka-val"],
+ f:"Kövesd az első hidat a kapukon át. A harmadik kapu törött, sétálj egyenesen át.",fs:"Híd, kapuk. 3. kapu: sétálj át.",
+ t:"<b>Pounce-olj át az első kapun</b> ahelyett, hogy Asala-ra várnál (a másodikon is, ha ismered az elrendezést). Különben respawnolj a híd előtti Checkpointnál, hogy Asala visszajöjjön; ugyanezt csináld, ha beragad a katonáknál. Jamanra add fázisa alatt rendezd az inventoryt. <b>Város:</b> vegyél Grand Life Flask-ot és Grand Mana Flask-ot.",ts:"Pounce a kapukon át. Vegyél Grand flaskokat.",
+ x:"Lootold ki a parancsnoki sátrakat, mielőtt kinyitod a kapukat.",
+ loot:["Level 7 Skill Gem: Zarka, a Halani Gates után @ The Ardura Caravan"]},
+"a2-mastodon-badlands":{d:["Keresd meg a Lightless Passage-t, és menj át a Well of Souls-hoz. Vedd fel a Waypointját.","Teleportálj vissza, és menj tovább a Bone Pits-be."],
+ s:["Well of Souls Waypoint","Tovább a Bone Pits-be"],
+ f:"<strong>Válassz egy falat, és kövesd</strong> a Lightless Passage-ig. A Well of Souls után <strong>kövesd tovább ugyanazt a falat</strong> a Bone Pits-ig.",fs:"Kövess egy falat végig.",
+ t:"<b>Ezt Keth előtt csináld</b>, hogy Kabala és a Lost City level 7 gemet dobjon level 6 helyett.",ts:"Keth előtt: jobb gemek."},
+"a2-the-bone-pits":{d:["Ölj hiénákat, amíg leesik a Sun Clan Relic.","A Blackrib Pit-ben előbb Iktab-ot öld meg, aztán Ekbab-ot.","Vedd fel a Mastodon Tusks-ot (a Horn of Vastiri első része), és beszélj Zarka-val."],
+ s:["Sun Clan Relic (hiénák)","Előbb Iktab, aztán Ekbab","Tusks, aztán Zarka"],
+ f:"<strong>Kövesd a Checkpointos falat.</strong> A második Checkpointnál válts át a másik oldalra, mint ahonnan jöttél. <strong>Menj arra, amerre az óriás mastodon koponya néz.</strong>",fs:"Menj, amerre a nagy koponya néz.",
+ t:"<b>A magas hiénák (Goliaths)</b> gyakrabban dobják a relicet. Ha megvan, hagyd ki a többi szörnyet. Állj Iktab mögé, amíg feltámasztja Ekbab-ot. <b>Előbb Iktab-ot öld meg</b>: a loot 6 másodperccel hamarabb esik.",ts:"A Goliaths dobja a relicet. Előbb Iktab.",
+ loot:["Uncut Support Gem (T2): Zarka, a Bone Pits után @ The Ardura Caravan"]},
+"a2-keth":{rw:"2 passzív skillpont (Kabala)",d:["Öld meg: Kabala, Constrictor Queen.","Ölj kígyókat, amíg leesik a Kabala Clan Relic."],
+ s:["Öld meg: Kabala","Kabala Clan Relic (kígyók)"],
+ f:"<strong>Menj arra, amerre a bejárat néz</strong>; általában a bosshoz vezet. <strong>A kijárat átlósan szemben van a kezdéssel.</strong> A Venom Pit a középső harmadban van, egy <strong>V alakú homoktetős</strong> fal mellett.",fs:"Boss: egyenesen. Kijárat: szemközti sarok.",
+ t:"Kabala gemje level 6, ha Keth az első zónád a karaván után, és level 7, ha a 2. vagy 3. Ez az útvonal level 7-et ad.",ts:"Ezen az úton level 7 gem."},
+"a2-the-lost-city":{d:["Érd el a Buried Shrines-t."],s:["Tovább a Buried Shrines-hoz"],
+ f:"Két terület, hídon összekötve. Nézd meg az első túlsó sarkát. A híd után menj a külső falhoz.",fs:"Túlsó sarok, híd, külső fal.",
+ t:"A Spirit Gem ezen az úton level 7 (level 6, ha ez az első zónád a karaván után). <b>Hagyd ki a Ninth Treasure of Keth-et</b> a Galleria-ban: csak egy jewel.",ts:"Hagyd ki a Galleria kincsét."},
+"a2-buried-shrines":{d:["Öld meg: Azarian, the Forsaken Son a Heart of Keth-ben.","Beszélj a Goddess of Water-rel, gyújtsd fel, és vidd az Essence of Water-t Zarka-nak."],
+ s:["Öld meg: Azarian","Essence of Water Zarka-nak"],
+ f:"Két híd egymás mellett. A második területen <strong>egy nagy, korona alakú csempe a túlsó szélen</strong> vezet a bosshoz.",fs:"Korona csempe a túlsó szélen = boss.",
+ t:"<b>Mindkét hídon mindig vannak magic csapatok</b>; tisztítsd ki őket, ha kell XP. Az Elemental Offering-nél gyűrűt választhatsz: Topaz (villám), Ruby (tűz) vagy Sapphire (hideg). Csak akkor keresd, ha kell.",ts:"Hídi csapatok = könnyű XP.",
+ loot:["Topaz/Ruby/Sapphire Ring: Elemental Offering","Uncut Support Gem (T2): Suspicious Sarcophagus","Uncut Support Gem (T2): Zarka, a Buried Shrines után @ The Ardura Caravan"]},
+"a2-valley-of-the-titans":{rw:"+1 charm hely (Relic Pedestal)",d:["Aktiváld a 3 Ancient Seal-t, hogy kinyíljon a Clasped Entry a kezdés közelében.","Tedd mindkét relicet a Relic Pedestal-ra."],
+ s:["3 pecsét","Mindkét relic a talapzatra"],
+ f:"<strong>A 3 óriás, eltemetett Titan fej jelzi a 3 pecsétet.</strong> <strong>A Relic Pedestal az egyik pecséthez vezető út mellékágán van.</strong>",fs:"Titan fejek = pecsétek.",
+ t:"Charm bónusz: válaszd a <b>30% increased charm charges gained</b> opciót.",ts:"Charm töltést válassz.",
+ x:"Essence of Enhancement: csak ha útba esik."},
+"a2-the-titan-grotto":{d:["Öld meg: Zalmarath, the Colossus a Dais of Reckoning-nél.","Vidd a Flame Ruby-t Zarka-nak a Horn of Vastiri-ért.","Fújd meg a kürtöt a sivatagi térképről, és utazz Deshar-ba."],
+ s:["Öld meg: Zalmarath","Flame Ruby Zarka-nak","Kürt, aztán Deshar"],
+ f:"Távolodj a bejárattól. Az aréna a túlsó szélen van.",fs:"Túlsó szél.",
+ x:"Az óriáskard egy Lesser Iron Rune-t dob.",
+ loot:["Lesser Iron Rune: Big Sword Thing","Uncut Support Gem (T2): Zarka, a Titan Grotto után @ The Ardura Caravan"]},
+"a2-deshar":{rw:"2 passzív skillpont (The Final Letter)",d:["Keresd meg a Fallen Dekhara-t (Shambrin barátja), és vidd a Final Letter-t Shambrin-nek.","Öld meg a 2 keselyűt (Watchful Twins)."],
+ s:["Final Letter Shambrin-nek","Öld meg mindkét keselyűt"],
+ f:"Nézd meg a <strong>tornyok alját</strong>. <strong>Zöld foltok jelzik a keselyűket.</strong> Az Artificer holtteste az első felében van. <strong>Égő tűztálas téglaút vezet a kijárathoz</strong>, szemben a kezdéssel.",fs:"Zöld foltok = keselyűk. Téglaút = kijárat.",
+ t:"<b>Öld meg mindkét keselyűt a level 28 Djinn Barya-ért</b>, ez a könnyű út az ascendhez.",ts:"Keselyűk: level 28 Barya.",
+ loot:["Artificer's Orb: The Unremembered (holttest)"]},
+"a2-path-of-mourning":{d:["Érd el a Spires-t."],s:["Tovább a Spires-hoz"],
+ f:"Kerek platformok és hidak. <strong>Az irányhoz bízz a World Map-ben.</strong>",fs:"Kövesd a World Map-et.",
+ t:"<b>Pounce-olj vagy dash-elj át a hidakon</b>, hogy időt spórolj.",ts:"Dash a hidakon át."},
+"a2-the-spires-of-deshar":{rw:"+10% villámellenállás (Sisters of Garukhan)",d:["Aktiváld a Sisters of Garukhan-t, mielőtt megölöd Tor Gul-t.","Öld meg: Tor Gul.","Portálozz a városba, és add oda Shambrin-nek a Final Letter-t."],
+ s:["Előbb a Sisters of Garukhan","Öld meg: Tor Gul","Levél Shambrin-nek"],
+ f:"Tornyok rácsa. <strong>Maradj egy vonalban a bejárattal</strong>; 50/50-es elágazásnál a Checkpoint felőli oldalt válaszd. <strong>A Sisters a középső platformon vannak</strong>; ha a szélen maradsz, kihagyod őket.",fs:"Sisters: középső platform.",
+ t:"<b>Ellenőrzés:</b> a Sisters után a terület összes szobra életre kel. Ha nem, kihagytad a bónuszt. Tor Gul az Act 2 egyik legnehezebb harca, úgyhogy <b>előbb maxold a villám res-t</b>.",ts:"Szobrok életre kelnek = kész. Villám res max."},
+"a2-trial-of-the-sekhemas":{rw:"Ascendancy 1 (2 pont)",d:["Csináld meg az 1. szintet, és öld meg: Rattlecage."],s:["1. szint, öld meg: Rattlecage"],
+ f:"Szobák sorrendje: <strong>Ritual, aztán Chalice, Hourglass, Gauntlet.</strong>",
+ t:"<b>A level 28 Barya-t válaszd magad</b>, ne az alap level 22-est, és character level 28-nál menj. Előtte tegyél el egy fehér páncélt: ascend után a magic és rare ládák zárva vannak.",ts:"Level 28 Barya level 28-nál."},
+"a2-the-dreadnought":{d:["Öld meg: Jamanra (legyél level 29).","Beszélj a Hooded One-nal és Asala-val az Act 3 indításához."],
+ s:["Öld meg: Jamanra","Hooded One + Asala"],
+ f:"Kövesd a platformokat abba az irányba, amerre a karaván ment. A bejárattól távolabbi hidakat válaszd.",fs:"Amerre a karaván ment.",
+ t:"<b>Itt legyél legalább level 28.5</b>, ez az utolsó esélyed az Act 3 előtt. Az alatt az Act 3 nagy XP büntetést ad. Jamanra armour-breakkel kezd. Egy nagy fizikai ütés stunnolja a villámkerítés fázis előtt.",ts:"Legyél level 28.5+ az Act 3 előtt."},
+"a3-sandswept-marsh":{d:["Beszélj a Hooded One-nal."],s:["Beszélj a Hooded One-nal"],
+ f:"Hagyd el a tábort a keskeny ösvényen. <strong>Az Orok Campfire és a Ziggurat bejárata szemközti sarkokban van</strong> az utolsó dzsungelrészen.",fs:"Campfire és Ziggurat: szemközti sarkok.",
+ t:"Hagyd ki az opcionális kosarat, az akasztós fát és Rootdredge-et, hacsak nem esnek útba.",ts:"Hagyd ki az opcionális dolgokat."},
+"a3-jungle-ruins":{rw:"2 passzív skillpont (Silverfist)",d:["Öld meg: Mighty Silverfist.","Látogasd meg a Jungle Grave-et (Servi: rare öv)."],
+ s:["Öld meg: Silverfist","Jungle Grave"],
+ f:"Silverfist a <strong>dzsungel közepén</strong> van. <strong>A mozgó kígyók a Venom Crypts felé mutatnak.</strong>",fs:"Silverfist: közép. Kígyók a Crypts felé.",
+ t:"<b>Beszélj a felfedezőtáborokkal</b>: mindegyik a minimapodra teszi a következő területet, ami sok keresést spórol ebben az actben. Silverfist csapása elől oldalra térj ki, ne hátra.",ts:"Beszélj minden felfedezőtáborral.",
+ x:"Troubled Camp (Gwendolyn): rare kesztyű."},
+"a3-the-venom-crypts":{rw:"Venom Draught választás",d:["Vedd el az Orok poison-t a holttestről.","Menj a biztonságos zónába (A Reprieve), és add oda a mérget Servi-nek."],
+ s:["Orok poison","Add oda Servi-nek"],
+ f:"<strong>Minél több Orok ellenség, annál közelebb vagy.</strong>",fs:"Több Orok = közelebb.",
+ t:"Servi választása: <b>Stun Threshold</b>, mert az végleges.",ts:"Válaszd: Stun Threshold.",
+ x:"Sarcophagus esemény: level 3 support gem."},
+"a3-infested-barrens":{d:["Érd el a Chimeral Wetlands-et (a Jungle Ruins-ból lehet bemenni)."],s:["Tovább a Chimeral Wetlands-be"],
+ f:"A kaptárban <strong>kövesd a külső falat</strong> a széles átjáróig. A közepével ne foglalkozz.",fs:"Külső fal.",
+ x:"Troubled Camp (Sebastian): rare csizma."},
+"a3-chimeral-wetlands":{d:["Öld meg: Xyclucian (ő dobja az Ultimatum-ot).","Vedd fel a Temple of Chaos Waypointot."],
+ s:["Öld meg: Xyclucian","Temple of Chaos Waypoint"],
+ f:"Külső szél. <strong>A Temple egy nagy, északra néző Vaal lépcsős épület.</strong> A bosshoz vezető út nyugatra néz. A Ravaged Camp-nél lévő Logbook megmutatja, hol a Temple.",fs:"Temple: nagy, északra néző lépcsős épület.",
+ t:"Üsd meg az oszlopot, hogy ledöntsd a Chimera-t.",ts:"Az oszlop ledönti.",
+ x:"Ravaged Camp: rare páncél és egy aranyláda. Toxic Bloom: amulett."},
+"a3-trial-of-chaos":{rw:"Ascendancy 2 (legfeljebb 4 pont)",d:["Használd az Ultimatum-ot a Temple of Chaos-ban."],s:["Használd az Ultimatum-ot"],
+ f:"Waypoint a Chimeral Wetlands-ben.",fs:"Wetlands Waypoint.",
+ t:"<b>Soul core trükk:</b> core lerakásakor dodge-rollolj a csapás és a csavarás között, és minden socketet kitölt. Kerüld a villám modokat, ha alacsony a villám res-ed.",ts:"Dodge-roll trükk: minden socket megtelik."},
+"a3-jiquani-s-machinarium":{rw:"+10% tűzellenállás (Blackjaw)",d:["Gyűjtsd össze a 4 kis soul core-t. Az egyik a Sanctum-ot nyitja, egy pedig Blackjaw ajtaját."],
+ s:["4 kis soul core","Öld meg: Blackjaw (tűz res)"],
+ f:"<strong>Kövesd a középső folyosót</strong>, és ahol törmelék van, menj át a mellékszobákon. Blackjaw egy túlsó sarokban van.",fs:"Középső folyosó. Blackjaw: túlsó sarok.",
+ t:"Blackjaw opcionális, de öld meg a tűz res-ért.",ts:"Öld meg Blackjaw-t.",
+ x:"A fölös core egy titkos loot szobát nyit."},
+"a3-jiquani-s-sanctum":{d:["Kapcsolj be 2 generátort közepes soul core-okkal.","Öld meg: Zicoatl, és vedd fel a Large Soul Core-t."],
+ s:["2 generátor","Öld meg: Zicoatl, vedd fel a Large Soul Core-t"],
+ f:"<strong>Négyzetes padlószimbólumok vezetnek a generátorokhoz.</strong> Az első után menj át a másik szárnyba.",fs:"Kövesd a négyzetes padlószimbólumokat.",
+ x:"Paquate's Mechanism: korruptálj egy tárgyat."},
+"a3-the-matlan-waterways":{d:["Menj vissza a Jungle Ruins-ba, és tedd a Large Soul Core-t az oltárra, hogy felemelkedjen a Waterways.","Sétálj végig a csatornákon."],
+ s:["Core a Jungle Ruins oltárára","Sétálj végig a csatornákon"],
+ f:"Lineáris. <strong>A karok most nyomólapok</strong>, amiken átsétálsz, és az utolsó csatorna üresen kezd.",fs:"Lineáris. Sétálj át a lapokon.",
+ t:"<b>Nem kell portál trükk</b>: csak sétálj végig. Gyorsan lépj be a 6. Vaal Beacon portálba, mert eltűnhet.",ts:"Gyorsan lépj be a 6. portálba.",
+ x:"Narag's Hut: rare fegyver. Holttest a Bog bejáratánál: rare öv."},
+"a3-the-azak-bog":{d:["Öld meg: Ignagduk, és használd a koponyát.","Vidd a lándzsát Servi-nek."],
+ s:["Öld meg: Ignagduk","Lándzsa Servi-nek"],
+ f:"Mellékzóna a Waterways-ből. Ignagduk <strong>abban a negyedben van, ami a legtávolabb esik onnan, ahol bejöttél</strong>.",fs:"A bejárattal szemközti oldal.",
+ t:"Alulszintezett vagy? A tűzszentély melletti magic csapatok visszajönnek, és jó XP-t adnak.",ts:"Újraéledő csapatok a tűzszentélynél (XP).",
+ x:"Flameskin ritualok."},
+"a3-the-drowned-city":{d:["Vedd fel az Apex of Filth és a Molten Vault Waypointját."],s:["Apex + Molten Vault Waypointok"],
+ f:"<strong>Kövesd a kőutat</strong> a csatornahídon át. Az Apex a második rész külső szélének egyik végén van.",fs:"Kövesd az utat.",
+ t:"<b>Haladj tovább a türkiz fulladó gömbök mellett</b>: eltakarják a kilátást, és megölnek, ha bennük maradsz.",ts:"Ne állj a türkiz gömbökben.",
+ x:"Drowned Quarters: rare-ek és rúnák."},
+"a3-the-molten-vault":{d:["Öld meg: Mektul, és nyisd meg a benchet (csak az első karakternél)."],s:["Öld meg: Mektul (csak első karakter)"],
+ t:"<b>Alt karakterrel hagyd ki ezt a zónát.</b> Mektul-nál kb. 4 perces láva-időzítő van, úgyhogy túlszintezve gyere, tűz res-szel.",ts:"Altokkal kihagyni."},
+"a3-apex-of-filth":{d:["Öld meg: The Queen of Filth."],s:["Öld meg: Queen of Filth"],
+ f:"<strong>Középső platform egy Lore Book-kal</strong>, aztán az ív és a Checkpoint. Egy túlsó sarokban van.",fs:"Lore Book, ív, túlsó sarok.",
+ t:"Maradj közel hozzá: ha eltávolodsz, gördülő csapást csinál.",ts:"Maradj közel hozzá.",
+ x:"Gombás üst (3 gomba): flaskok."},
+"a3-temple-of-kopec":{d:["Menj fel az emeletre, és öld meg: Ketzuli."],s:["Öld meg fent: Ketzuli"],
+ f:"Háromszög alakú szintek, sarokban a lépcsővel. <strong>Előbb a túlsó sarkot nézd meg</strong> (kb. az esetek felében jó). A 2. szinten a lépcső gyakran a padló lyukán túl van.",fs:"Előbb a túlsó sarok.",
+ t:"A csapatok között maradj árnyékban, mert a napfény égést halmoz.",ts:"Maradj árnyékban."},
+"a3-utzaal":{d:["Öld meg: Viper Napuatzi.","Szerezd meg a Sacrificial Heart-ot egy Vaal Goliath-tól."],
+ s:["Öld meg: Viper","Heart egy Vaal Goliath-tól"],
+ f:"<strong>Kövesd a kőutat</strong> Viper-ig. Egy Checkpoint és lépcső vezet Aggorat-ba.",fs:"Út Viper-hez. Lépcső Aggorat-ba.",
+ t:"Viper első támadásait ugyanarról a pontról csaliztasd ki.",ts:"Csalizz egy pontról.",
+ x:"Mellékajtós idolok (arany), Chaos Statue."},
+"a3-aggorat":{rw:"2 passzív skillpont (Blood Sacrifice)",d:["Tedd a szívet az oltárra (jobb felül), és szúrd meg."],s:["Szív az oltárra"],
+ f:"<strong>Kövesd a kikiáltó kántálását.</strong> A boss a piramis szélén van.",fs:"Kövesd a kántálást."},
+"a3-the-black-chambers":{d:["Öld meg: Doryani (3 fázis)."],s:["Öld meg: Doryani"],
+ f:"Három részes téglalap. <strong>Menj egyenesen a túlsó végére 2 hídon át.</strong>",fs:"Egyenesen, 2 híd.",
+ t:"A loot kb. 30 másodperc múlva jelenik meg. Várd meg.",ts:"Várj 30 mp-et a lootra."},
+"a4-whakapanu-island":{d:["Szerezz egy Torn Map Piece-t (Petrified Pirate).","Válassz egy Lesson-t."],s:["Map piece","Válassz Lesson-t"],
+ f:"Az első Checkpointtal szemközti szél. Keress egy <strong>kampó alakú strandot</strong>. A kijárat nem mindig szemben van.",fs:"Kampó alakú strand.",
+ t:"Shark Pit: vidd a Shark Fin-t Kaimana-hoz egy level 11 gemért és egy áldásért, ha útba esik.",ts:"Shark Fin, ha útba esik."},
+"a4-singing-caverns":{d:["Öld meg: Diamora."],s:["Öld meg: Diamora"],
+ f:"<strong>Menj körbe a tó körül</strong> a túlsó oldalra.",fs:"Körbe a tó körül.",
+ x:"Beckoning Clam: gyöngy, amit rare amulettre cserélsz."},
+"a4-shrike-island":{d:["Vedd fel a Torn Map Piece-t a Corpse Nest-nél.","Öld meg: Scourge of the Skies."],s:["Map piece (Corpse Nest)","Öld meg: Scourge of the Skies"],
+ f:"Főút. <strong>A Corpse Nest egy Checkpoint mellett van</strong> az aréna előtt.",fs:"A fészek a Checkpointnál.",
+ t:"Csak a fő útvonal, aztán hajózz tovább.",ts:"Csak a fő útvonal."},
+"a4-abandoned-prison":{rw:"Flask visszatöltés áldás",d:["Ölj szörnyeket, amíg leesik a Chapel Key.","Nyisd ki a Chapel-t, öld meg Forael-t, és használd a Goddess of Justice-t."],
+ s:["Chapel Key","Öld meg Forael-t, használd a Goddess-t"],
+ f:"<strong>Külső fal a hajó felőli oldalon.</strong> Kövesd a kanyar körül.",fs:"Hajó felőli fal.",
+ t:"Hagyd ki az Armoury-t és a Forgotten Cells-t.",ts:"Hagyd ki a mellékszobákat."},
+"a4-solitary-confinement":{d:["Öld meg: The Prisoner."],s:["Öld meg: Prisoner"],
+ f:"<strong>Kövesd a falat, ahol a hullámok csapódnak.</strong>",fs:"Hullám felőli fal.",
+ t:"Amikor immunis lesz és gyógyul, használd az aréna szélén lévő Ballista-t, hogy megállítsd.",ts:"A Ballista megállítja a gyógyulást."},
+"a4-isle-of-kin":{d:["Szerezd meg a Torn Map Piece-t (Flayed Sailor, egy partmenti beugróban).","Öld meg: Mimok the Enslaved egy tier 4 support gemért."],s:["Map piece","Öld meg: Mimok"],
+ f:"Be a kőbányába. <strong>Kövesd a kezdéstől távolodó első túlsó falat.</strong>",fs:"A kezdéssel szemközti fal.",
+ x:"Primal Arena: Greater Blank Rune. Doomed Mine / Beast Pen: gemek."},
+"a4-volcanic-warrens":{d:["Öld meg: Krutog, aztán portálozz Kingsmarch-ba."],s:["Öld meg: Krutog"],
+ f:"A barlang túlsó vége. <strong>Maradj a nagy alagutakban.</strong> Itt a falkövetés nem működik.",fs:"Nagy alagutak.",
+ x:"Magma Twins: ha előbb a villámost ölöd meg, Ruby gyűrű, ha előbb a tüzest, Topaz."},
+"a4-eye-of-hinekora":{rw:"+5% maximális mana (Silent Hall)",d:["Szabadítsd ki Matiki-t a kútnál (kattints a ketrecére).","Csináld meg a 3 próbát (Fire, Nature, Cold), aztán a Silent Hall oltárát."],
+ s:["Szabadítsd ki Matiki-t","3 próba + Silent Hall"],
+ f:"Keskeny, kanyargós utak. A 3. próba után az út elágazik a Silent Hall felé.",fs:"3. próba után: Silent Hall.",
+ t:"Matiki-val a kútnál beszélj, ne a városban.",ts:"Matiki a kútnál.",
+ x:"A vízesés mögött: Spirit Gem."},
+"a4-halls-of-the-dead":{rw:"3 Ancestral Tattoo",d:["Aktiválj 3 totemet, aztán öld meg: Yama the White."],s:["3 totem","Öld meg: Yama"],
+ f:"<strong>Téglalap: 3 sarokban egy-egy próba, a 4.-ben Yama.</strong> Kövesd a bal falat.",fs:"Bal fal, 4 sarok.",
+ t:"Tattoo-k: a legtöbb buildnek <b>+5% tűz/hideg/villám res</b>. Yama-nak kevés élete van, és könnyű stunnolni.",ts:"Vedd a res tattoo-kat."},
+"a4-trial-of-the-ancestors":{rw:"2 passzív skillpont",d:["Beszélj Navali-val és Hinekora-val."]},
+"a4-kedge-bay":{d:["Szerezd meg a Torn Map Piece-t (Dead Man's Chest vagy Smuggler's Stash)."],
+ f:"A hajótól távolodó parti ösvény. <strong>A Stash egy Checkpoint mellett van.</strong>",fs:"Stash a Checkpointnál.",
+ t:"<b>Hagyd ki Doran, the Deft-et</b>: sokat mozog, és csak lootot dob.",ts:"Hagyd ki Doran-t."},
+"a4-journey-s-end":{rw:"2 passzív skillpont (Omniphobia)",d:["Öld meg: Captain Hartlin a Verisium-ért.","Csináld meg a Freya, Dannig és totem lépéseket.","Öld meg: Omniphobia, aztán beszélj Tujen-nel a városban."],
+ s:["Öld meg: Hartlin","Freya, Dannig, totemek","Omniphobia, aztán Tujen"],
+ f:"Kanyargós főút a túlsó végig. Hagyd ki a roncsokhoz vezető mellékutakat.",fs:"Főút, a roncsokat hagyd ki."},
+"a4-plunder-s-point":{d:["Előbb add le mind a 4 map piece-t Kingsmarch-ban.","Dannig az Expedition Site-nál van, Farrow a Deserted Post-nál."],s:["Add le a 4 map piece-t","Dannig + Farrow"],
+ t:"<b>Ne hagyd ki</b>: ez nyitja meg a runeforgingot.",ts:"Megnyitja a runeforgingot."},
+"a4-arastas":{d:["Öld meg: Torvian."],s:["Öld meg: Torvian"],
+ f:"Kövesd Lorandis-t a kápolnáig, aztán <strong>a gerinc felső falát</strong>.",fs:"Kápolna, aztán a felső fal.",
+ t:"Torvian dobott köveit irányítsd a fenti 2 papra, hogy elinduljon a harc.",ts:"A köveinek el kell találniuk a papokat.",
+ x:"<b>Evening Bell = 3 Exalt, Morning Bell = 3 Regal.</b> Megéri."},
+"a4-the-excavation":{d:["Öld meg: Benedictus a Precursor Forge-nál."],s:["Öld meg: Benedictus"],
+ f:"Két rész egy középső csomóponttal összekötve. <strong>Bármelyik külső fal a bosshoz vezet.</strong>",fs:"Bármelyik külső fal.",
+ x:"Excavated Cache a Checkpoint mellett."},
+"a4-ngakanu":{d:["Érd el a Heart of the Tribe-ot."],s:["Tovább a Heart of the Tribe-hoz"],
+ f:"A nagy épületen át a <strong>kerítés résén</strong>, aztán kövesd a külső falat.",fs:"Kerítésrés, külső fal.",
+ t:"Hagyd ki az Abyss-t, az Abyssal Depths-et és a Mad Butcher-t.",ts:"Hagyd ki az Abyss-t és a Butcher-t."},
+"a4-heart-of-the-tribe":{d:["Öld meg: Tavakai."],s:["Öld meg: Tavakai"],
+ f:"<strong>Menj északra, amikor csak tudsz.</strong>",fs:"Menj északra.",
+ x:"Meeting House ládák."}}};
+/*app*/
+Object.assign(HU.ui,{"Auto-track zones":"Zónák követése","Stop tracking":"Követés leállítása","Install as app":"Telepítés appként","Open app":"App megnyitása",
+ "Off. Moves the route on by itself when you change zone in the game.":"Kikapcsolva. Magától lépteti az útvonalat, amikor zónát váltasz a játékban.",
+ "Off. Press Auto-track zones to follow the game log.":"Kikapcsolva. Nyomd meg a Zónák követése gombot a játék logjának követéséhez.",
+ "Watching the game log (found via {s}).":"A játék logját figyelem (forrás: {s}).","your path":"a megadott útvonal","registry":"registry","steam library":"Steam könyvtár","folder scan":"mappakeresés",
+ "{l} Last zone: {z}.":"{l} Utolsó zóna: {z}.","{l} Entered {z}: {d} done.":"{l} Belépés ide: {z}. Kész: {d}.","{l} Waiting for a zone change…":"{l} Zónaváltásra várok…",
+ "Can't read the log: {e}":"Nem tudom olvasni a logot: {e}","Tracking stopped.":"A követés leállt.","Looking for the game log…":"A játék logját keresem…",
+ "Couldn't find Client.txt in the registry or the usual folders. Paste its full path (it's in the game folder, under logs):":"Nem találtam a Client.txt-t a registryben vagy a szokásos mappákban. Másold be a teljes útvonalát (a játék mappájában van, a logs alatt):",
+ "{l} Reading…":"{l} Olvasás…","The app wasn't allowed to read files. Allow full access in the app's Permissions to use auto-track.":"Az app nem olvashat fájlokat. Az automatikus követéshez engedélyezd a teljes hozzáférést az app Permissions beállításában.",
+ "Can't start tracking: {e}":"Nem tudom elindítani a követést: {e}","No file at that path. Check it and try again.":"Ezen az útvonalon nincs fájl. Ellenőrizd, és próbáld újra.",
+ "Can't check that path: {e}":"Nem tudom ellenőrizni ezt az útvonalat: {e}","Installing. Open the app from your apps, then press Auto-track zones there.":"Telepítés. Nyisd meg az appot az alkalmazásaid közül, és ott nyomd meg a Zónák követése gombot.",
+ "Can't install: {e}":"Nem sikerült telepíteni: {e}","Auto-track works in the desktop app, which follows the game log live.":"Az automatikus követés az asztali appban működik, ami élőben követi a játék logját.",
+ "Check for updates":"Frissítések keresése","Checking…":"Keresés…","Up to date ({v})":"Naprakész ({v})","Downloading {v}…":"{v} letöltése…","{v} is ready":"{v} kész",
+ "Updates: installed app only":"Frissítés: csak a telepített appban","Check failed, try again":"Nem sikerült, próbáld újra"});
+Object.assign(HU.st,{use:"Ezt a fájlt használd",upd:"Frissítések keresése"});
+HU.at.push(["#trkin","placeholder","A Path of Exile 2\\logs\\Client.txt teljes útvonala"],["#upd","title","Újabb appverzió keresése a GitHubon"]);
+/*/app*/
+
 /* Small line icons for the card sections */
 const ICON={
  do:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.6"/></svg>',
@@ -790,14 +1135,14 @@ const ODEALO={
 4:["1. Kedge Bay","2. Journey's End","3. Abandoned Prison","4. Solitary Confinement","5. Whakapanu Island","6. Singing Caverns","7. Isle of Kin","8. Volcanic Warrens","9. Shrike Island","10. Eye of Hinekora","11. Halls of the Dead","13. Plunder's Point","14. Arastas","15. The Excavation","16. Ngakanu","17. Heart of the Tribe"]};
 const mapLink=(act,name)=>{const h=(ODEALO[act]||[]).find(x=>x.replace(/^\d+\. /,"")===name);if(!h)return "";
  const u=`https://odealo.com/articles/path-of-exile-2-campaign-guide-act-${act}-walkthrough#:~:text=${encodeURIComponent(h).replace(/-/g,"%2D")}`;
- return `<a class="map" href="${u}" target="_blank" rel="noopener" title="Layout map and landmark pictures for this zone (Odealo walkthrough, opens in a new tab)">${ICON.map}Map &amp; pictures ↗</a>`};
+ return `<a class="map" href="${u}" target="_blank" rel="noopener" title="${tr("Layout map and landmark pictures for this zone (Odealo walkthrough, opens in a new tab)")}">${ICON.map}${tr("Map &amp; pictures ↗")}</a>`};
 /* Names shortened where a title also names the next island (Act 4). */
 const SHORT={"Trial of the Ancestors":"Trial of the A.","Solitary Confinement":"Solitary Conf."};
 const lab=(ic,t)=>`<span class="k" title="${t}">${ICON[ic]}<em>${t}</em></span>`;
 /* Gem rewards get their own colour: skill gems blue, support gems pink. */
 const gem=t=>/Support Gem/i.test(t)?"g-sup":/Skill Gem/i.test(t)?"g-skl":"";
 const lgLine=(n,name)=>{const r=(LEAGUE[n]||{})[name];if(!r)return "";
- return r==="None"?`<p class="lg none">${ICON.lg}<span>League reward: none here</span></p>`:`<p class="lg">${ICON.lg}<span>League reward: <b class="${gem(r)}">${r}</b></span></p>`};
+ return r==="None"?`<p class="lg none">${ICON.lg}<span>${tr("League reward: none here")}</span></p>`:`<p class="lg">${ICON.lg}<span>${tr("League reward:")} <b class="${gem(r)}">${r}</b></span></p>`};
 /* "Reward: Source @ Where": Where is only given when the reward is handed out somewhere other than the card's zone. */
 const loot=r=>{const i=r.indexOf(": "),rest=r.slice(i+2),j=rest.indexOf(" @ ");return {reward:r.slice(0,i),source:j<0?rest:rest.slice(0,j),where:j<0?"":rest.slice(j+3)}};
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -814,6 +1159,13 @@ if("compact" in S){if(S.compact)S.short=true;delete S.compact} /* Compact used t
 delete S.foldEx;delete S.showEx; /* old extras switches, no longer used */
 /* The Cemetery became two steps (Dec 2026). If the old single step was done, Lachlann was too. */
 if(!S.lach){if(S["a1-cemetery-of-the-eternals"])S["a1-cemetery-of-the-eternals-lachlann"]=true;S.lach=1}
+/* tr(): the Hungarian for an English UI string when Hungarian is on, else the English; {x} filled from v.
+   zt(): a step's zone fields in the current language. dn(): a zone name for display (only "Town:" is translated). */
+const isHu=()=>S.lang==="hu";
+const tr=(en,v)=>{let s=isHu()&&HU.ui[en]||en;return v?s.replace(/\{(\w+)\}/g,(_,k)=>typeof v[k]==="function"?v[k]():v[k]):s};
+const zt=s=>isHu()&&HU.z[s.id]?{...s.z,...HU.z[s.id]}:s.z;
+const dn=n=>n.replace(/^Town: /,()=>tr("Town: "));
+const actNote=a=>isHu()&&HU.acts[a.n]||a;
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const left=()=>all.filter(s=>!S[s.id]);
 /* Steps in the order to show them: always the guide's order. With auto-track, the zone you are in
@@ -828,21 +1180,21 @@ const order=()=>{const L=left(),h=L.find(s=>s.id===S.here),seen=S.seen||[];
 const narrow=matchMedia("(max-width:1100px)");
 const shown=()=>narrow.matches?Math.min(S.n,2):S.n;
 
-const card=(s,k,solo)=>{const z=s.z,a=s.act,sh=!!S.short;
- const dos=(sh&&z.s)||z.d,find=sh?(z.fs||z.f):z.f,tip=sh?(z.ts||z.t):z.t,note=sh?a.ns:a.note,L=z.loot||[],op=sh?"":" open"; /* extras are open in Detailed, folded in Compact */
- return `<article class="card${k?"":" now"}${solo?" solo":""}" data-done="${s.id}" role="button" tabindex="0" title="Click the card to complete this step">
- <div class="tag"><span class="pos">${["Now","Next","Then"][k]} <span class="hint">· click to complete</span></span><span>Act ${a.n} · ${s.i+1}/${a.z.length} · area lvl ${z.lv}</span></div>
- <div class="hd"><h3${z.nx?` title="${z.n}, then sail to ${z.nx}"`:""}>${z.nx?`${SHORT[z.n]||z.n} <span class="nxh">→ ${SHORT[z.nx]||z.nx}</span>`:z.n}</h3>${mapLink(a.n,z.n)}</div>
+const card=(s,k,solo)=>{const z=zt(s),a=s.act,sh=!!S.short,an=actNote(a);
+ const dos=(sh&&z.s)||z.d,find=sh?(z.fs||z.f):z.f,tip=sh?(z.ts||z.t):z.t,note=sh?an.ns:an.note,L=z.loot||[],op=sh?"":" open"; /* extras are open in Detailed, folded in Compact */
+ return `<article class="card${k?"":" now"}${solo?" solo":""}" data-done="${s.id}" role="button" tabindex="0" title="${tr("Click the card to complete this step")}">
+ <div class="tag"><span class="pos">${tr(["Now","Next","Then"][k])} <span class="hint">${tr("· click to complete")}</span></span><span>${tr("Act {a} · {i}/{n} · area lvl {lv}",{a:a.n,i:s.i+1,n:a.z.length,lv:z.lv})}</span></div>
+ <div class="hd"><h3${z.nx?` title="${tr("{z}, then sail to {nx}",{z:z.n,nx:z.nx})}"`:""}>${z.nx?`${SHORT[z.n]||z.n} <span class="nxh">→ ${SHORT[z.nx]||z.nx}</span>`:dn(z.n)}</h3>${mapLink(a.n,z.n)}</div>
  ${s.i===0&&note?`<p class="note">${note}</p>`:""}
  ${z.rw?`<p class="rw">★ ${z.rw}</p>`:""}
  <div class="cbody"><div class="c1">
- <div class="do">${lab("do","Objective")}<ul>${dos.map(x=>`<li>${x}</li>`).join("")}</ul></div>
- ${find?`<div class="find">${lab("find","Find it")}<p>${find}</p></div>`:""}
+ <div class="do">${lab("do",tr("Objective"))}<ul>${dos.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ ${find?`<div class="find">${lab("find",tr("Find it"))}<p>${find}</p></div>`:""}
  </div><div class="c2">
  ${z.k?"":lgLine(a.n,z.n)}
- ${tip?`<div class="speed">${lab("speed","Speed tip")}<p>${tip}</p></div>`:""}
- ${L.length?`<details class="fold"${op}><summary>${lab("loot",`Other rewards (${L.length})`)}</summary><ul>${L.map(r=>{const p=loot(r);return `<li><b class="${gem(p.reward)}">${p.reward}</b> · ${p.source}${p.where?` (at ${p.where})`:""}</li>`}).join("")}</ul></details>`:""}
- ${z.x?`<details class="fold"${op}><summary>${lab("opt","Optional")}</summary><p>${z.x}</p></details>`:""}
+ ${tip?`<div class="speed">${lab("speed",tr("Speed tip"))}<p>${tip}</p></div>`:""}
+ ${L.length?`<details class="fold"${op}><summary>${lab("loot",tr("Other rewards ({n})",{n:L.length}))}</summary><ul>${L.map(r=>{const p=loot(r);return `<li><b class="${gem(p.reward)}">${p.reward}</b> · ${p.source}${p.where?tr(" (at {w})",{w:p.where}):""}</li>`}).join("")}</ul></details>`:""}
+ ${z.x?`<details class="fold"${op}><summary>${lab("opt",tr("Optional"))}</summary><p>${z.x}</p></details>`:""}
  </div></div>
  </article>`};
 
@@ -855,18 +1207,18 @@ const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
  [0,10,20,30,40,50].forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#3a3229" stroke-dasharray="2 4"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});
  s+=`<polyline fill="none" stroke="#6dbfb5" stroke-width="2.5" points="${all.map((z,k)=>`${X(k)},${Y(z.lv)}`).join(" ")}"/>`;
  const big=W>=520,cur=order()[0];
- all.forEach((z,k)=>{const d=S[z.id],rw=z.z.rw,r=rw?(big?6:4.5):(big?4:3);
+ all.forEach((z,k)=>{const d=S[z.id],rw=zt(z).rw,r=rw?(big?6:4.5):(big?4:3);
   if(cur&&cur.id===z.id)s+=`<circle cx="${X(k)}" cy="${Y(z.lv)}" r="${r+6}" fill="none" stroke="#ece3d1" stroke-width="2"/>`;
-  s+=`<circle cx="${X(k)}" cy="${Y(z.lv)}" r="${r}" fill="${rw?"#dd6b71":(d?"#6dbfb5":"#1a1612")}" stroke="${rw?"#1a1612":"#6dbfb5"}" stroke-width="1.5" opacity="${d?.35:1}"><title>${z.z.n} · area ${z.lv}${rw?" · ★ "+rw:""}</title></circle>`;});
+  s+=`<circle cx="${X(k)}" cy="${Y(z.lv)}" r="${r}" fill="${rw?"#dd6b71":(d?"#6dbfb5":"#1a1612")}" stroke="${rw?"#1a1612":"#6dbfb5"}" stroke-width="1.5" opacity="${d?.35:1}"><title>${tr("{n} · area {lv}",{n:dn(z.z.n),lv:z.lv})}${rw?" · ★ "+rw:""}</title></circle>`;});
  const bosses=["Geonor","Jamanra","Doryani","Tavakai"];
  ends.forEach((k,j)=>{if(!big&&j%2)return;const z=all[k];s+=`<text x="${Math.min(X(k),W-m.r-4)}" y="${Y(z.lv)-12}" text-anchor="end" style="fill:#ece3d1;font-weight:600">${z.lv} · ${bosses[j]}</text>`});
- s+=`<text x="${m.l}" y="${H-6}">zones in order →</text>`;svg.innerHTML=s;};
+ s+=`<text x="${m.l}" y="${H-6}">${tr("zones in order →")}</text>`;svg.innerHTML=s;};
 new ResizeObserver(draw).observe(svg);
 
 /* Colour-coding: places yellow, quest items green, enemies red. Longest names win. */
 const PLACES=[...new Set(all.map(s=>s.z.n).filter(n=>!n.startsWith("Town")))].concat(["Clearfell Encampment","Mud Burrow","Tree of Souls","Una's Home","Areagne's Hut","Memorial Gate","Frostblood Ritual","Crop Circle","Kingsmarch","Temple of Chaos","Venom Pit","Heart of Keth","A Reprieve","Troubled Camp","Ravaged Camp","Orok Campfire","Ziggurat Encampment","Ziggurat","Jungle Grave","Shark Pit","Crabshell Cavern","Silent Hall","Well of Passing","Expedition Site","Deserted Post","Corpse Nest","Primal Arena","Volcanic Nest","Precursor Forge","Meeting House","Abyssal Depths","Abyss","Smuggler's Stash","Abandoned Ship","Sacrificial Dais","Dais","Worship Platform","Armoury","Forgotten Cells","Chapel","Abandoned Camp","Abandoned Stash","Mysterious Campsite","Golden Tomb","Egg Cave","Grelwood","Red Vale","Grim Tangle","Cemetery","Mausoleum","Tomb","Farmlands","Ogham Village","Ogham Manor","Halani Gates","Bone Pits","Lost City","Titan Grotto","Mawdun Mine","Quarry","Waterways","Azak Bog","Bog","Sanctum","Machinarium","Black Chambers","Chimeral Wetlands","Wetlands","Infested Barrens","Barrens","Venom Crypts","Crypts","Drowned City","Molten Vault","Spires","Drowned Quarters","Narag's Hut","Kedge Bay","Shrine of Bones","Lightless Passage","Well of Souls","Den of the Serpent Priestess","smithing house","Workshop","Raided Camp","Ardura Caravan","Relic Pedestal","Blackrib Pit","Munitions Bunker","Dais of Reckoning","Galleria","Clasped Entry","Deshar","Apex","Aggorat"]);
 const ITEMS=["Runed Spikes","Una's Lute","Lute Box","Head of the Winter Wolf","Renly's Tools","Smithing Tools","Count Lachlann's Ring","Sun Clan Relic","Kabala Clan Relic","Mastodon Tusks","Tusks","Flame Ruby","Essence of Water","Final Letter","Letter","Djinn Barya","Barya","Inscribed Ultimatum","Ultimatum","Large Soul Core","small soul cores","medium soul cores","soul core","Orok poison","poison","Corpse-snake Venom","Gemrot Skull","skull","spear","Ghastly Spear","Temple Door Idol","Sacrificial Heart","Heart","heart","Chapel Key","Torn Map Piece","Torn Map Pieces","map pieces","Map piece","map piece","Shark Fin","fin","Verisium Spikes","Verisium","Humming Pearl","Everburning Cinders","Runed Girdle","relics","Horn of Vastiri","Horn","Balbala's Barya","Sapphire Charm"];
-const FOES=["The Bloated Miller","Bloated Miller","the Miller","Miller","Beira of the Rotten Pack","Beira","The Devourer","Devourer","Areagne, the Forgotten Witch","Areagne","Brambleghast","The Rust King","the Rust King","Rust King","The Rotten Druid","Rotten Druid","Ervig, the Rotted Druid","Ervig","Lachlann","Draven, the Eternal Praetor","Draven","Asinia, the Praetor's Consort","Asinia","The Crowbell","the Crowbell","Crowbell","Dryad","The King in the Mists","the King in the Mists","King in the Mists","Vargir, the Feral Mutt","Vargir","The Executioner","the Executioner","Executioner","Candlemass, the Living Rite","Candlemass","Count Geonor","Geonor","Rathbreaker","Rudja, the Dread Engineer","Rudja","Kabala, Constrictor Queen","Balbala","Jamanra, the Risen King","Jamanra","Iktab, the Deathlord","Iktab","Ekbab, Ancient Steed","Ekbab","Kabala","Azarian, the Forsaken Son","Azarian","Zalmarath, the Colossus","Zalmarath","Torgul","Watchful Twins","vultures","Tor Gul","Rattlecage","Mighty Silverfist","Silverfist","Xyclucian","Chimera","Blackjaw","Zicoatl","Ignagduk","The Queen of Filth","Queen of Filth","Ketzuli","Viper Napuatzi","Viper","Doryani","Mektul","Great White One","Diamora","Scourge of the Skies","The Prisoner","the Prisoner","Forael","Mimok the Enslaved","Mimok","Krutog","Yama the White","Yama","Captain Hartlin","Hartlin","Omniphobia","Doran, the Deft","Doran","Mad Butcher","Butcher","Clawcrunch","Rootdredge","Magma Twins","Vaal Goliath","Goliaths","Benedictus","Torvian","Tavakai","Ezomyte packs","Oroks","hyenas","snakes"];
+const FOES=["The Bloated Miller","Bloated Miller","the Miller","Miller","Beira of the Rotten Pack","Beira","The Devourer","Devourer","Areagne, the Forgotten Witch","Areagne","Brambleghast","The Rust King","the Rust King","Rust King","The Rotten Druid","Rotten Druid","Ervig, the Rotted Druid","Ervig","Lachlann","Draven, the Eternal Praetor","Draven","Asinia, the Praetor's Consort","Asinia","The Crowbell","the Crowbell","Crowbell","Dryad","The King in the Mists","the King in the Mists","King in the Mists","Vargir, the Feral Mutt","Vargir","The Executioner","the Executioner","Executioner","Candlemass, the Living Rite","Candlemass","Count Geonor","Geonor","Rathbreaker","Rudja, the Dread Engineer","Rudja","Kabala, Constrictor Queen","Balbala","Jamanra, the Risen King","Jamanra","Iktab, the Deathlord","Iktab","Ekbab, Ancient Steed","Ekbab","Kabala","Azarian, the Forsaken Son","Azarian","Zalmarath, the Colossus","Zalmarath","Torgul","Watchful Twins","vultures","Tor Gul","Rattlecage","Mighty Silverfist","Silverfist","Xyclucian","Chimera","Blackjaw","Zicoatl","Ignagduk","The Queen of Filth","Queen of Filth","Ketzuli","Viper Napuatzi","Viper","Doryani","Mektul","Great White One","Diamora","Scourge of the Skies","The Prisoner","the Prisoner","Forael","Mimok the Enslaved","Mimok","Krutog","Yama the White","Yama","Captain Hartlin","Hartlin","Omniphobia","Doran, the Deft","Doran","Mad Butcher","Butcher","Clawcrunch","Rootdredge","Magma Twins","Vaal Goliath","Goliaths","Benedictus","Torvian","Tavakai","Ezomyte packs","Oroks","hyenas","snakes","keselyűket","keselyűktől","keselyűk","keselyűt","hiénákat","hiénák","kígyókat","kígyók"];
 const CLS=new Map();PLACES.forEach(t=>CLS.set(t,"c-pl"));ITEMS.forEach(t=>CLS.set(t,"c-it"));FOES.forEach(t=>CLS.set(t,"c-en"));
 const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const RX=new RegExp("(?<![\\w'])("+[...CLS.keys()].sort((a,b)=>b.length-a.length).map(esc).join("|")+")(?![\\w])","g");
@@ -876,17 +1228,17 @@ const paint=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
   while((m=RX.exec(t))){if(m.index>last)f.append(t.slice(last,m.index));const s=document.createElement("span");s.className=CLS.get(m[1]);s.textContent=m[1];f.append(s);last=m.index+m[1].length}
   if(last<t.length)f.append(t.slice(last));n.replaceWith(f)});};
 
-const render=()=>{const L=order(),show=L.slice(0,shown()),dn=all.length-L.length;
+const render=()=>{const L=order(),show=L.slice(0,shown()),done=all.length-L.length;
  $("steps").className="steps n"+Math.max(1,show.length);$("stepsrow").classList.toggle("solo",show.length<=1);
- $("steps").innerHTML=show.length?show.map((s,k)=>card(s,k,show.length===1)).join(""):`<div class="fin card"><h3>Acts 1–4 cleared</h3><p>Acts 5 and 6 arrive with version 1.0 (11 Dec 2026) and aren't in this guide yet. Check the reward list below for anything you missed.</p></div>`;
+ $("steps").innerHTML=show.length?show.map((s,k)=>card(s,k,show.length===1)).join(""):`<div class="fin card"><h3>${tr("Acts 1–4 cleared")}</h3><p>${tr("Acts 5 and 6 arrive with version 1.0 (11 Dec 2026) and aren't in this guide yet. Check the reward list below for anything you missed.")}</p></div>`;
  paint($("steps"));
- const c=L[0];$("where").innerHTML=c?`Now: <b>Act ${c.act.n} · ${c.z.n}</b> · area level ${c.lv}`:"<b>Campaign route complete</b>";
- $("barfill").style.width=(100*dn/all.length)+"%";$("barl").textContent=`${dn} of ${all.length} zones done`;
- const R=all.filter(s=>s.z.rw);$("barr").textContent=`${R.filter(s=>S[s.id]).length} of ${R.length} permanent rewards`;
+ const c=L[0];$("where").innerHTML=c?tr("Now: <b>Act {a} · {z}</b> · area level {lv}",{a:c.act.n,z:dn(c.z.n),lv:c.lv}):tr("<b>Campaign route complete</b>");
+ $("barfill").style.width=(100*done/all.length)+"%";$("barl").textContent=tr("{d} of {t} zones done",{d:done,t:all.length});
+ const R=all.filter(s=>s.z.rw);$("barr").textContent=tr("{d} of {t} permanent rewards",{d:R.filter(s=>S[s.id]).length,t:R.length});
  $("undo").disabled=!S.log.length;
  document.querySelectorAll("[data-n]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.n===S.n)));
  document.querySelectorAll("[data-short]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.short===(S.short?1:0))));
- $("rlist").innerHTML=ACTS.map(a=>`<section><h3>Act ${a.n}</h3>${all.filter(s=>s.act===a&&s.z.rw).map(s=>`<p class="${S[s.id]?"got":""}">${S[s.id]?"✓":"☐"} ${s.z.rw}<small>${s.z.n}</small></p>`).join("")}</section>`).join("");
+ $("rlist").innerHTML=ACTS.map(a=>`<section><h3>Act ${a.n}</h3>${all.filter(s=>s.act===a&&s.z.rw).map(s=>`<p class="${S[s.id]?"got":""}">${S[s.id]?"✓":"☐"} ${zt(s).rw}<small>${s.z.n}</small></p>`).join("")}</section>`).join("");
  draw();fit();};
 narrow.addEventListener("change",render);
 /* Fit the cards on the screen: shrink them (CSS zoom) until they fit below the header without
@@ -903,15 +1255,16 @@ let fitT=0;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(fit
 document.addEventListener("toggle",fit,true); /* opening or folding an extra changes the height */
 if(document.fonts)document.fonts.ready.then(fit);
 
-{/* Permanent-bonus sources per act, in table order. Only zones listed here appear in the bonus table. */
+/* Permanent-bonus sources per act, in table order. Only zones listed here appear in the bonus table. Rebuilt when the language changes. */
+const tables=()=>{
  const PSRC={1:{"Clearfell":"Beira of the Rotten Pack","Hunting Grounds":"The Crowbell","Freythorn":"The King in the Mists","Ogham Farmlands":"Return Una's Lute to Una","Ogham Village":"Return Renly's Tools","Ogham Manor":"Candlemass, the Living Rite"},
   2:{"Keth":"Kabala, Constrictor Queen","Valley of the Titans":"Relic Pedestal","Deshar":"The Final Letter","The Spires of Deshar":"Sisters of Garukhan"}};
  const FOOT={2:"* Kabala and the Lost City drop a different gem level depending on zone order. Keth or the Lost City as your first zone after the caravan gives a level 6 Skill / Spirit Gem. As your 2nd or 3rd zone it gives level 7."};
- const tab=(cap,head,rows,cls)=>`<div class="scroll"><table class="rtab ${cls}"><caption>${cap}</caption><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
- $("rtables").innerHTML=ACTS.filter(a=>PSRC[a.n]).map(a=>{const zs=a.z.filter(z=>!z.n.startsWith("Town"));
-  const perm=zs.filter(z=>z.rw&&PSRC[a.n][z.n]).map(z=>[z.rw.replace(/ \(.*\)$/,""),PSRC[a.n][z.n],z.n]);
+ const tab=(cap,head,rows,cls)=>`<div class="scroll"><table class="rtab ${cls}"><caption>${tr(cap)}</caption><thead><tr>${head.map(h=>`<th>${tr(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+ $("rtables").innerHTML=ACTS.filter(a=>PSRC[a.n]).map(a=>{const zs=all.filter(s=>s.act===a&&!s.z.n.startsWith("Town")).map(zt);
+  const perm=zs.filter(z=>z.rw&&PSRC[a.n][z.n]).map(z=>[z.rw.replace(/ \(.*\)$/,""),tr(PSRC[a.n][z.n]),z.n]);
   const other=zs.flatMap(z=>(z.loot||[]).map(r=>{const p=loot(r);return [`<span class="${gem(p.reward)}">${p.reward}${/6\/7/.test(p.reward)?" *":""}</span>`,p.source,p.where||z.n]}));
-  return `<h3 class="rtact">Act ${a.n}: ${a.name}</h3><div class="rtabs">${tab("Permanent bonuses",["Bonus","Source","Zone"],perm,"perm")}${tab("Other rewards",["Reward","Source","Zone"],other,"")}</div>${FOOT[a.n]?`<p class="figcap">${FOOT[a.n]}</p>`:""}`}).join("");}
+  return `<h3 class="rtact">Act ${a.n}: ${a.name}</h3><div class="rtabs">${tab("Permanent bonuses",["Bonus","Source","Zone"],perm,"perm")}${tab("Other rewards",["Reward","Source","Zone"],other,"")}</div>${FOOT[a.n]?`<p class="figcap">${tr(FOOT[a.n])}</p>`:""}`}).join("");};
 
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.addEventListener("keydown",e=>{const t=e.target;if((e.key==="Enter"||e.key===" ")&&t.matches&&t.matches(".card[data-done]")){e.preventDefault();t.click()}});
@@ -919,7 +1272,17 @@ document.addEventListener("keydown",e=>{const t=e.target;if((e.key==="Enter"||e.
 let prevS=null,toastT=0;
 const toast=$("toast");
 const endUndo=()=>{prevS=null;clearTimeout(toastT);toast.hidden=true;toast.classList.remove("run")};
-const keep=()=>({log:[],one:1,lach:1,n:S.n,short:S.short,hideLg:S.hideLg,hideSp:S.hideSp/*app*/,track:S.track,logPath:S.logPath,logPathManual:S.logPathManual/*/app*/});
+const keep=()=>({log:[],one:1,lach:1,lang:S.lang,n:S.n,short:S.short,hideLg:S.hideLg,hideSp:S.hideSp/*app*/,track:S.track,logPath:S.logPath,logPathManual:S.logPathManual/*/app*/});
+/* Language: English, or Hungarian (HU). Static text is swapped by its data-t key, attributes from HU.at;
+   everything the script writes goes through tr()/zt(), so a render redraws it. onLang: app-only parts. */
+const EN=new Map(),ENAT=new Map(),onLang=[];
+document.querySelectorAll("[data-t]").forEach(e=>EN.set(e,e.innerHTML));
+HU.at.forEach(([q,a])=>{const e=document.querySelector(q);if(e)ENAT.set(q+"|"+a,e.getAttribute(a))});
+const applyLang=()=>{const hu=isHu();document.documentElement.lang=hu?"hu":"en";
+ EN.forEach((en,e)=>{e.innerHTML=hu&&HU.st[e.dataset.t]||en});
+ HU.at.forEach(([q,a,t])=>{const e=document.querySelector(q);if(e)e.setAttribute(a,hu?t:ENAT.get(q+"|"+a))});
+ $("langc").textContent=hu?"HU":"EN";$("lang").title=hu?"Switch to English":"Magyar nyelvre váltás";
+ tables();onLang.forEach(f=>f())};
 /* Compact = short text + the tighter layout, one switch. */
 const views=()=>{document.body.classList.toggle("compact",!!S.short);document.body.classList.toggle("no-lg",!!S.hideLg);document.body.classList.toggle("no-sp",!!S.hideSp);
  document.querySelectorAll("[data-tg]").forEach(b=>b.setAttribute("aria-pressed",String(!!S[b.dataset.tg])));fit()};
@@ -938,6 +1301,7 @@ document.addEventListener("click",e=>{if(e.target.closest("details,a"))return;
  else if(b.dataset.short){S.short=b.dataset.short==="1";save();render();views()}
  else if(b.dataset.tg){S[b.dataset.tg]=!S[b.dataset.tg];save();views()}
  else if(b.id==="undo"){undoLast()}
+ else if(b.id==="lang"){S.lang=isHu()?"en":"hu";save();applyLang();render()}
  else if(b.id==="reset"){prevS=JSON.parse(JSON.stringify(S));S=keep();save();render();
   toast.hidden=false;void toast.offsetWidth;toast.classList.add("run");toastT=setTimeout(endUndo,5000)}});
 
@@ -958,10 +1322,14 @@ const stepFor=ks=>{const open=ks.filter(k=>!S[all[k].id]);if(!open.length)return
  for(const j of open.slice(1)){if((S.seen||[]).includes(all[k].id)&&all.slice(k+1,j).every(s=>S[s.id]||(S.seen||[]).includes(s.id)))k=j;else break}
  return k};
 const trks=$("trks");
-const status=(txt,live)=>{trks.replaceChildren();const d=document.createElement("span");d.className="dot"+(live?" live":"");trks.append(d,txt)};
-let lastZone="",liveLabel="";
+/* status(English text, values, live): shown in the current language, and redrawn when it changes. */
+let lastSt=null;
+const status=(en,v,live)=>{lastSt=[en,v,live];trks.replaceChildren();const d=document.createElement("span");d.className="dot"+(live?" live":"");trks.append(d,tr(en,v))};
+onLang.push(()=>{if(lastSt)status(...lastSt)});
+let lastZone="",liveSrc="";
+const liveLabel=()=>liveSrc?tr("Watching the game log (found via {s}).",{s:tr(liveSrc)}):"";
 const entered=zone=>{lastZone=zone;const ks=IDX.get(norm(zone));
- status(`${liveLabel} Last zone: ${zone}.`,true);
+ status("{l} Last zone: {z}.",{l:liveLabel,z:zone},true);
  if(!ks)return;
  const k=stepFor(ks);
  const here=all[k];if(!Array.isArray(S.seen))S.seen=[];
@@ -970,7 +1338,7 @@ const entered=zone=>{lastZone=zone;const ks=IDX.get(norm(zone));
  /* Going back into a finished zone (a hub, a Waypoint stop) keeps the cards where they are. */
  const moved=!S[here.id]&&S.here!==here.id;if(moved)S.here=here.id;
  if(ids.length){ids.forEach(id=>S[id]=true);S.log.push(ids.length===1?ids[0]:ids);
-  status(`${liveLabel} Entered ${zone}: ${ids.map(id=>all.find(s=>s.id===id).z.n.replace(/^Town: /,"")).join(", ")} done.`,true)}
+  status("{l} Entered {z}: {d} done.",{l:liveLabel,z:zone,d:ids.map(id=>all.find(s=>s.id===id).z.n.replace(/^Town: /,"")).join(", ")},true)}
  save();if(ids.length||moved)render()};
 /* Feed raw log text. The first batch (old lines) only applies its last zone. */
 let buf="";
@@ -980,7 +1348,8 @@ const feed=(text,warm)=>{buf+=text;const lines=buf.split(/\r?\n/);buf=lines.pop(
 
 const trkbtn=$("trkbtn"),trkapp=$("trkapp"),trkpath=$("trkpath"),trkin=$("trkin");
 let DESK=null,proc=null;
-const setOn=on=>{trkbtn.textContent=on?"Stop tracking":"Auto-track zones";trkbtn.classList.toggle("on",on)};
+const setOn=on=>{trkbtn.textContent=tr(on?"Stop tracking":"Auto-track zones");trkbtn.classList.toggle("on",on)};
+onLang.push(()=>setOn(!!proc));
 const stopAll=()=>{if(proc){proc.kill().catch(()=>{});proc=null}setOn(false);status("Off. Moves the route on by itself when you change zone in the game.")};
 
 /* Desktop app: read the log straight from disk, with no file picker.
@@ -1018,23 +1387,23 @@ const tailDesk=async path=>{const win=(await DESK.os.platform())==="win32";
   :DESK.childProcess.spawn("tail",["-n","300","-F",path]);
  let warm=true,first="";
  proc.stdout.on("data",ch=>{if(warm){first+=ch;return}feed(ch,false)});
- setTimeout(()=>{warm=false;feed(first,true);if(!lastZone)status(`${liveLabel} Waiting for a zone change…`,true)},1500);
- proc.on("error",err=>{status(`Can't read the log: ${err.message}`);proc=null;setOn(false)});
+ setTimeout(()=>{warm=false;feed(first,true);if(!lastZone)status("{l} Waiting for a zone change…",{l:liveLabel},true)},1500);
+ proc.on("error",err=>{status("Can't read the log: {e}",{e:err.message});proc=null;setOn(false)});
  proc.on("exit",()=>{if(proc){proc=null;setOn(false);status("Tracking stopped.")}})};
-const startDesk=async()=>{try{status("Looking for the game log…",false);
+const startDesk=async()=>{try{status("Looking for the game log…",null,false);
   const hit=await findLog();
   if(!hit){trkpath.hidden=false;trkin.value=S.logPath||"";status("Couldn't find Client.txt in the registry or the usual folders. Paste its full path (it's in the game folder, under logs):");return}
-  trkpath.hidden=true;S.logPath=hit.path;S.track=true;save();liveLabel=`Watching the game log (found via ${hit.src}).`;setOn(true);buf="";
-  $("trk").title=hit.path;status(`${liveLabel} Reading…`,true);await tailDesk(hit.path)}
- catch(e){setOn(false);status(/^EPERM/.test(e.message)?"The app wasn't allowed to read files. Allow full access in the app's Permissions to use auto-track.":`Can't start tracking: ${e.message}`)}};
+  trkpath.hidden=true;S.logPath=hit.path;S.track=true;save();liveSrc=hit.src;setOn(true);buf="";
+  $("trk").title=hit.path;status("{l} Reading…",{l:liveLabel},true);await tailDesk(hit.path)}
+ catch(e){setOn(false);status(/^EPERM/.test(e.message)?"The app wasn't allowed to read files. Allow full access in the app's Permissions to use auto-track.":"Can't start tracking: {e}",{e:e.message})}};
 $("trkuse").onclick=async()=>{const p=trkin.value.trim().replace(/^"|"$/g,"");if(!p)return;
- try{if(!(await DESK.fs.exists(p))){status("No file at that path. Check it and try again.");return}}catch(e){status(`Can't check that path: ${e.message}`);return}
+ try{if(!(await DESK.fs.exists(p))){status("No file at that path. Check it and try again.");return}}catch(e){status("Can't check that path: {e}",{e:e.message});return}
  S.logPath=p;S.logPathManual=true;save();startDesk()};
 trkbtn.onclick=()=>{endUndo();if(proc){S.track=false;save();stopAll();return}startDesk()};
 let appState="";
 /* request() and open() must be called straight from the click, so the state is read beforehand. */
 trkapp.onclick=()=>{const p=appState==="installed"&&DESK.install.open?DESK.install.open():DESK.install.request();
- p.then(r=>{if(r==="installed")status("Installing. Open the app from your apps, then press Auto-track zones there.")}).catch(e=>status(`Can't install: ${e.message}`))};
+ p.then(r=>{if(r==="installed")status("Installing. Open the app from your apps, then press Auto-track zones there.")}).catch(e=>status("Can't install: {e}",{e:e.message}))};
 
 const drawIcon=()=>{const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");
  g.fillStyle="#1a1612";g.beginPath();g.roundRect(0,0,256,256,48);g.fill();
@@ -1051,19 +1420,21 @@ const initDesk=async()=>{try{DESK=window.poe2desk||null;
     shows only its install button there; the public page shows nothing. */
  if(!$("claude-artifacts-manifest"))return;
  appState=await DESK.install.state();
- if(appState==="available"||(appState==="installed"&&DESK.install.open)){trkbtn.hidden=true;trkapp.hidden=false;trkapp.textContent=appState==="installed"?"Open app":"Install as app";
+ if(appState==="available"||(appState==="installed"&&DESK.install.open)){trkbtn.hidden=true;trkapp.hidden=false;const appBtn=()=>{trkapp.textContent=tr(appState==="installed"?"Open app":"Install as app")};appBtn();onLang.push(appBtn);
   status("Auto-track works in the desktop app, which follows the game log live.");$("trk").hidden=false;fit()}}catch(e){}};
 if(window.claude||window.poe2desk)initDesk();else addEventListener("load",initDesk);
 /* Check for updates: the Windows app looks once at start; this button looks again. A found update
    downloads by itself and the app asks to restart. */
 const upd=$("upd");
 if(window.poe2desk&&window.poe2desk.update){upd.hidden=false;
- upd.onclick=async()=>{upd.disabled=true;upd.textContent="Checking…";let r;try{r=await window.poe2desk.update.check()}catch(e){r={state:"error"}}
-  upd.textContent={latest:`Up to date (${r.current})`,available:`Downloading ${r.version}…`,ready:`${r.version} is ready`,dev:"Updates: installed app only"}[r.state]||"Check failed, try again";
-  upd.disabled=false;setTimeout(()=>{upd.textContent="Check for updates"},r.state==="available"?60000:6000)}}
+ onLang.push(()=>{if(!upd.disabled)upd.textContent=tr("Check for updates")});
+ if(window.poe2desk.lang){window.poe2desk.lang(S.lang||"en");onLang.push(()=>window.poe2desk.lang(S.lang||"en"))}
+ upd.onclick=async()=>{upd.disabled=true;upd.textContent=tr("Checking…");let r;try{r=await window.poe2desk.update.check()}catch(e){r={state:"error"}}
+  upd.textContent=tr({latest:"Up to date ({v})",available:"Downloading {v}…",ready:"{v} is ready",dev:"Updates: installed app only"}[r.state]||"Check failed, try again",{v:r.state==="latest"?r.current:r.version});
+  upd.disabled=false;setTimeout(()=>{upd.textContent=tr("Check for updates")},r.state==="available"?60000:6000)}}
 /*/app*/
 
-views();render();
+applyLang();views();render();
 }
 </script>
 </body>

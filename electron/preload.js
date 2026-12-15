@@ -34,4 +34,6 @@ contextBridge.exposeInMainWorld("poe2desk", {
   permissions: { state: async () => "granted" },
   /* Only in this app: the page's "Check for updates" button. */
   update: { check: () => ipcRenderer.invoke("update:check") },
+  /* The page's language (en/hu), so the app's own dialogs match it. */
+  lang: l => ipcRenderer.send("lang", String(l)),
 });
